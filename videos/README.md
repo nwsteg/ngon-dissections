@@ -14,12 +14,14 @@ its whole part.
 
 | Polygon | Congruent parts | Video | Coordinates |
 | --- | ---: | --- | --- |
+| Triangle | 18 | [MP4 · 1.2 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/3-18.mp4) | [JSON](../gallery/3-18/bars.json) |
 | Pentagon | 30 | [MP4 · 9.6 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/5-30.mp4) | [JSON](../gallery/5-30/bars.json) |
 | Hexagon | 36 | [MP4 · 2.1 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/6-36.mp4) | [JSON](../gallery/6-36/bars.json) |
 | Heptagon | 42 | [MP4 · 10.1 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/7-42.mp4) | [JSON](../gallery/7-42/bars.json) |
 | Octagon | 48 | [MP4 · 2.8 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/8-48.mp4) | [JSON](../gallery/8-48/bars.json) |
 | Nonagon | 54 | [MP4 · 9.3 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/9-54.mp4) | [JSON](../gallery/9-54/bars.json) |
 | 11-gon | 66 | [MP4 · 9.3 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/11-66.mp4) | [JSON](../gallery/11-66/bars.json) |
+| 13-gon | 78 | [MP4 · 9.3 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/13-78.mp4) | [JSON](../gallery/13-78/bars.json) |
 
 ## How the films work
 
