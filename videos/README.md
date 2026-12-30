@@ -1,8 +1,16 @@
 # Dissection films
 
-Download any 1080 × 1080 MP4 below. Each loop lasts 9 seconds at 60 fps.
+The videos are silent nine-second loops. Each MP4 is 1080 × 1080 at 60 fps.
+The [offline player](https://github.com/nwsteg/ngon-dissections/raw/refs/heads/main/explore.html)
+lets you slow down by dragging the time slider, or click any patch to track
+its whole part.
 
-[**Six per side · 30, 36, 42 and 48 parts**](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/six-per-side.mp4)
+| Start here | What to watch for | Download |
+| --- | --- | --- |
+| **Heptagon** | All 42 parts turn and stack in one place. | [MP4 · 10.1 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/7-42.mp4) |
+| **Six per side** | Compare 30, 36, 42 and 48 parts in sync. | [MP4 · 9.2 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/six-per-side.mp4) |
+
+## Six parts per side
 
 | Polygon | Congruent parts | Video | Coordinates |
 | --- | ---: | --- | --- |
@@ -11,8 +19,11 @@ Download any 1080 × 1080 MP4 below. Each loop lasts 9 seconds at 60 fps.
 | Heptagon | 42 | [MP4 · 10.1 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/7-42.mp4) | [JSON](../gallery/7-42/bars.json) |
 | Octagon | 48 | [MP4 · 2.8 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/8-48.mp4) | [JSON](../gallery/8-48/bars.json) |
 | Nonagon | 54 | [MP4 · 9.3 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/9-54.mp4) | [JSON](../gallery/9-54/bars.json) |
+| 11-gon | 66 | [MP4 · 9.3 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/11-66.mp4) | [JSON](../gallery/11-66/bars.json) |
 
-Each silent square video begins with a regular polygon. The parts separate,
+## How the films work
+
+Each silent dissection loop in the tables begins with a regular polygon. The parts separate,
 turn to face the same way and line up. At 3.9 seconds the copies occupy
 a grid. At 5.8 seconds they sit exactly on top of one another. Watch one
 color to see which patches belong together.
@@ -21,6 +32,8 @@ Each copy has a distinct color. The camera changes magnification for all
 copies together. A mirrored part turns over like a sheet of paper, seen in
 orthographic projection. The completed dissection is exact. During the
 demonstration parts can pass over one another.
+
+## Reproduce the films
 
 The renderer reads the [coordinate files](../gallery/) directly. The geometry
 checks use only the Python standard library. Rendering also needs
