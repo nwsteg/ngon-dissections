@@ -25,6 +25,10 @@ and open it in a browser. Select **Construction** to see how
 $1\to3\to6\to42$ works, or click any patch to follow its whole part.
 Select **Keep 42 parts** to change the polygon while holding the count fixed.
 
+For all 17 films, [download the project ZIP](https://github.com/nwsteg/ngon-dissections/archive/refs/heads/main.zip).
+Extract it and open `videos/hd/watch.html` in a browser. The menu includes
+both comparisons, a captioned walkthrough and 14 individual dissections.
+
 ## Two ways to generalize 42
 
 We can take six parts per side, or as many parts as there are ordered pairs

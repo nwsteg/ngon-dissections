@@ -1,9 +1,16 @@
 # Dissection films
 
-The videos are silent nine-second loops. Each MP4 is 1080 × 1080 at 60 fps.
-The [offline player](https://github.com/nwsteg/ngon-dissections/raw/refs/heads/main/explore.html)
-lets you slow down by dragging the time slider, or click any patch to track
-its whole part.
+[**Download the collection and source**](https://github.com/nwsteg/ngon-dissections/archive/refs/heads/main.zip)
+or choose any of the 17 MP4s below. The films are silent, nine seconds
+long and square, with 1080 × 1080 pixels at 60 frames per second.
+
+Extract the ZIP and open `videos/hd/watch.html` to play the films offline.
+Use **Grid** and **Stack** to pause at those stages. Switch from **Loop one**
+to **Play all** to run the collection in sequence. To track one part or
+step through its construction, open `explore.html` at the top of the folder.
+
+[<img alt="Six per side in the pentagon, hexagon, heptagon and octagon" src="six-per-side.png" width="320">](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/six-per-side.mp4)
+[<img alt="42 parts in the hexagon, heptagon, 12-gon and 14-gon" src="forty-two.png" width="320">](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/forty-two.mp4)
 
 | Start here | What to watch for | Download |
 | --- | --- | --- |
@@ -39,15 +46,16 @@ heptagon belongs to both families.
 | Hexagon | 42 | [MP4 · 2.3 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/6-42.mp4) | [JSON](../gallery/6-42/bars.json) |
 | Heptagon | 42 | [MP4 · 10.1 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/7-42.mp4) | [JSON](../gallery/7-42/bars.json) |
 | 12-gon | 42 | [MP4 · 4.7 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/12-42.mp4) | [JSON](../gallery/12-42/bars.json) |
+| 14-gon | 42 | [MP4 · 3.3 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/14-42.mp4) | [JSON](../gallery/14-42/bars.json) |
 
 ## How the films work
 
 **How 42 fits** starts with the whole heptagon and isolates one red part.
-At 3.2 seconds three translates fit side by side. At 5.1 seconds the mirrored
-group fills six positions. The group turns about the center, leaving one
+At 3.2 seconds three shifted copies fit together. At 5.1 seconds the
+reflection brings the count to six. The group turns about the center, leaving one
 copy at each seventh of a turn. See the [placement rule](../gallery/7-42/).
 
-Each silent dissection loop in the tables begins with a regular polygon. The parts separate,
+The other films begin with complete regular polygons. The parts separate,
 turn to face the same way and line up. At 3.9 seconds the copies occupy
 a grid. At 5.8 seconds they sit exactly on top of one another. Watch one
 color to see which patches belong together.
@@ -81,6 +89,7 @@ python tools/compare.py
 python tools/compare.py --fixed
 python tools/check_films.py videos/*.mp4
 python tools/encode.py videos/*.mp4
+python tools/watch.py
 ```
 
 To rebuild the small animated preview on the project page, use a build
@@ -92,12 +101,15 @@ ffmpeg -i videos/hd/7-42.mp4 -vf "fps=18,scale=480:480:flags=lanczos" -an -c:v l
 
 The two comparisons use Open Sans Semibold. If your system stores the
 font elsewhere, pass its path with `--font` to `tools/compare.py`.
-The walkthrough uses both Open Sans Regular and Semibold. Pass the
+The walkthrough and the film menu use Open Sans Regular and Semibold. Pass the
 folder containing `OpenSans-Regular.ttf` and `OpenSans-Semibold.ttf` to
-`tools/walkthrough.py` with `--fonts`.
+both `tools/walkthrough.py` and `tools/watch.py` with `--fonts`.
 
-For the [offline player](../explore.html), use `python tools/explorer.py`.
-It redraws the shapes in the browser and needs no external assets.
+To build the film menu for the 1440 × 1440 masters instead, run
+`python tools/watch.py --output videos` and keep the generated
+`watch.html` beside the MP4s. To build the [interactive player](../explore.html)
+use `python tools/explorer.py`. It draws the shapes in the browser and
+needs no external files.
 
 The tests in [test_motion.py](../tests/test_motion.py) check every camera
 position, including the shared scale, the stack and the return to the first
