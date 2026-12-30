@@ -1,30 +1,36 @@
 # Congruent dissections of regular polygons
 
-**Every regular $n$-gon admits $mn$ congruent parts for every positive integer $m$.**
-In particular the construction can have six parts per side, or one part
-for every ordered pair of distinct vertices. Both counts are 42 for a heptagon.
+Can the [42-part heptagon](https://x.com/1337isnot1337/status/2138311656354529551)
+in Cinna Davis’s animation work for other polygons? **Yes. Every regular
+$n$-gon admits $mn$ congruent parts for every positive integer $m$.**
 
-[Cinna Davis's animation](https://x.com/1337isnot1337/status/2138311656354529551)
-shows each part in isolation at about 5.6 seconds. A part can consist of many
-separate patches. A single rigid motion has to carry **all** those patches to the
-next part, preserving their relative positions. Reflections are allowed.
-We take finite unions of closed polygons, permit shared boundaries and require
-disjoint interiors and exact coverage.
+<p align="center">
+  <a href="https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/7-42.mp4">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="gallery/7-42/bars.png">
+      <img width="440" src="videos/heptagon.webp" alt="A heptagon separates into a grid of 42 parts. They turn, stack into a single shape and return to their starting positions.">
+    </picture>
+  </a>
+</p>
 
-[![A seven-pointed pattern of 42 colored parts](gallery/thumbnails/7-42-bars.png)](gallery/7-42/bars.svg)
-[![A single part highlighted in red](gallery/thumbnails/7-42-bars-focus.png)](gallery/7-42/bars-focus.svg)
+[**Download the heptagon video**](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/7-42.mp4) · [All videos](videos/) · [Still images](gallery/) · [Interactive player](https://github.com/nwsteg/ngon-dissections/raw/refs/heads/main/explore.html)
 
-[**Download the heptagon video**](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/7-42.mp4) · [All videos](videos/)
-
-[Open the heptagon](gallery/7-42/) · [Browse 3 to 13 sides](gallery/) · [Check the coordinates](proof/coordinates.md)
+**Watch one color.** At 3.9 seconds all 42 copies face the same way.
+At 5.8 seconds they line up exactly, revealing a single part. Its patches
+can be far apart. They must all move together, keeping their relative
+positions. Reflections are allowed.
 
 [Download the offline player](https://github.com/nwsteg/ngon-dissections/raw/refs/heads/main/explore.html)
-and open it in a browser. Choose **Construction** for the sequence
-$1\to3\to6\to42$, or click any patch to follow its whole part through
-the animation. **Keep 42 parts** changes the polygon while holding the
-count constant. The player contains all the geometry, so it works offline.
+and open it in a browser. Select **Construction** to see how
+$1\to3\to6\to42$ works, or click any patch to follow its whole part.
+Select **Keep 42 parts** to change the polygon while holding the count fixed.
 
-## Why both formulas work
+## Two ways to generalize 42
+
+We can take six parts per side, or as many parts as there are ordered pairs
+of distinct vertices. Both rules give 42 for a heptagon. A part here is a
+finite union of closed polygons. The parts cover the polygon exactly, with
+disjoint interiors and possibly shared boundaries.
 
 Qian Tang's [polygon-dissection project](https://github.com/dtq1997/polygon-dissection)
 gives a stronger sufficient condition. For $n\ge3$ and $K\ge2$, the theorem
@@ -53,6 +59,11 @@ arithmetic of the repeating digit rule. The [coordinate checks](proof/coordinate
 verify the actual drawings.
 
 ## How to build the example
+
+[![All 42 parts](gallery/thumbnails/7-42-bars.png)](gallery/7-42/bars.svg)
+[![One part highlighted in red](gallery/thumbnails/7-42-bars-focus.png)](gallery/7-42/bars-focus.svg)
+
+[Heptagon construction](gallery/7-42/) · [Exact coordinates](gallery/7-42/bars.json) · [How to check them](proof/coordinates.md)
 
 The [geometric proof](construction.md) builds both counts using rhombus
 rings and a [triangle cut](proof/triangle.md). It also gives $mn$ parts

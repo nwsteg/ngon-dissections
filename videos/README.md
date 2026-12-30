@@ -1,4 +1,4 @@
-# Six per side
+# Dissection films
 
 Download any 1080 × 1080 MP4 below. Each loop lasts 9 seconds at 60 fps.
 
@@ -42,6 +42,13 @@ python tools/compare.py
 python tools/compare.py --fixed
 python tools/check_films.py videos/*.mp4
 python tools/encode.py videos/*.mp4
+```
+
+To rebuild the small animated preview on the project page, use a build
+of FFmpeg with libwebp enabled.
+
+```sh
+ffmpeg -i videos/hd/7-42.mp4 -vf "fps=18,scale=480:480:flags=lanczos" -an -c:v libwebp_anim -compression_level 3 -quality 78 -loop 0 -y videos/heptagon.webp
 ```
 
 The two comparisons use Open Sans Semibold. If your system stores the
