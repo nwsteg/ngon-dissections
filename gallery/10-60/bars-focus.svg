@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 1200" width="1200" height="1200">
+<title>Regular 10-gon in 60 congruent parts with one part highlighted</title>
+<desc>Each copy of the same path moves as a unit. Copies may be reflected.</desc>
+<defs><path id="one" d="M-79.200548,256.214625 55.499452,158.349347 106.950274,-0.000000 55.499452,-158.349347 -79.200548,-256.214625 -106.950274,-256.214625 27.749726,-158.349347 79.200548,-0.000000 27.749726,158.349347 -106.950274,256.214625Z"/></defs>
+<rect width="1200" height="1200" fill="white"/>
+<g class="all" stroke="#1B1436" stroke-opacity=".28" stroke-width=".51" stroke-linejoin="round">
+<use xlink:href="#one" id="part-1" transform="translate(706.9502739 343.7853745) rotate(-0.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-3" transform="translate(762.4497261 343.7853745) rotate(-0.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-13" transform="translate(389.3748630 419.1095716) rotate(-72.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-4" transform="translate(790.1994522 343.7853745) rotate(-0.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-14" transform="translate(397.9500000 392.7180138) rotate(-72.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-5" transform="translate(817.9491783 343.7853745) rotate(-0.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-15" transform="translate(406.5251370 366.3264559) rotate(-72.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-6" transform="translate(845.6989044 343.7853745) rotate(-0.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-25" transform="translate(362.8762326 744.4181925) rotate(-144.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-16" transform="translate(415.1002739 339.9348981) rotate(-72.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-7" transform="translate(535.9254109 329.8542200) rotate(-36.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-26" transform="translate(340.4262326 728.1073127) rotate(-144.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-17" transform="translate(423.6754109 313.5433403) rotate(-72.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-8" transform="translate(558.3754109 313.5433403) rotate(-36.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-27" transform="translate(317.9762326 711.7964330) rotate(-144.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-18" transform="translate(432.2505478 287.1517825) rotate(-72.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-9" transform="translate(580.8254109 297.2324605) rotate(-36.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-37" transform="translate(664.0745891 870.1457800) rotate(144.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-28" transform="translate(295.5262326 695.4855532) rotate(-144.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-19" transform="translate(323.2759587 577.4589186) rotate(-108.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-10" transform="translate(603.2754109 280.9215808) rotate(-36.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-38" transform="translate(641.6245891 886.4566597) rotate(144.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-29" transform="translate(273.0762326 679.1746735) rotate(-144.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-20" transform="translate(314.7008217 551.0673607) rotate(-108.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-11" transform="translate(625.7254109 264.6107010) rotate(-36.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-39" transform="translate(619.1745891 902.7675395) rotate(144.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-30" transform="translate(250.6262326 662.8637937) rotate(-144.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-21" transform="translate(306.1256848 524.6758029) rotate(-108.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-12" transform="translate(648.1754109 248.2998213) rotate(-36.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-49" transform="translate(876.7240413 622.5410814) rotate(72.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-40" transform="translate(596.7245891 919.0784192) rotate(144.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-31" transform="translate(493.0497261 856.2146255) rotate(180.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-22" transform="translate(297.5505478 498.2842451) rotate(-108.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-50" transform="translate(885.2991783 648.9326393) rotate(72.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-41" transform="translate(574.2745891 935.3892990) rotate(144.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-32" transform="translate(465.3000000 856.2146255) rotate(180.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-23" transform="translate(288.9754109 471.8926873) rotate(-108.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-51" transform="translate(893.8743152 675.3241971) rotate(72.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-42" transform="translate(551.8245891 951.7001787) rotate(144.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-33" transform="translate(437.5502739 856.2146255) rotate(180.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-24" transform="translate(280.4002739 445.5011294) rotate(-108.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-52" transform="translate(902.4494522 701.7157549) rotate(72.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-43" transform="translate(810.6251370 780.8904284) rotate(108.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-34" transform="translate(409.8005478 856.2146255) rotate(180.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-53" transform="translate(911.0245891 728.1073127) rotate(72.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-44" transform="translate(802.0500000 807.2819862) rotate(108.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-35" transform="translate(382.0508217 856.2146255) rotate(180.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-54" transform="translate(919.5997261 754.4988706) rotate(72.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-45" transform="translate(793.4748630 833.6735441) rotate(108.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-36" transform="translate(354.3010956 856.2146255) rotate(180.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-55" transform="translate(837.1237674 455.5818075) rotate(36.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-46" transform="translate(784.8997261 860.0651019) rotate(108.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-56" transform="translate(859.5737674 471.8926873) rotate(36.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-47" transform="translate(776.3245891 886.4566597) rotate(108.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-57" transform="translate(882.0237674 488.2035670) rotate(36.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-48" transform="translate(767.7494522 912.8482175) rotate(108.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-58" transform="translate(904.4737674 504.5144468) rotate(36.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-59" transform="translate(926.9237674 520.8253265) rotate(36.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-60" transform="translate(949.3737674 537.1362063) rotate(36.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-2" transform="translate(734.7000000 343.7853745) rotate(-0.000000000)" fill="#DF1643" stroke="#9D1137" stroke-opacity=".9" stroke-width="1.0"/>
+</g>
+</svg>

@@ -1,0 +1,83 @@
+"""Run with python -m unittest discover -s tests from the project root."""
+
+import json
+import sys
+import unittest
+from itertools import combinations
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from boards import cells, expand, missing, tile
+from build import EXAMPLES, construct, directory
+from cyclo import ring
+from verify import simple, verify
+
+
+def example(n):
+    return json.loads((directory(n) / "bars.json").read_text())
+
+
+class Geometry(unittest.TestCase):
+    def test_regeneration_and_exact_checks(self):
+        for n in EXAMPLES:
+            with self.subTest(n=n):
+                data = example(n)
+                self.assertEqual(data, construct(n))
+                self.assertEqual(6 * n, data["k"])
+                verify(data)
+
+    def test_ring(self):
+        for n in range(3, 25):
+            Z = ring(n)
+            r = Z.roots[1]
+            self.assertEqual(sum(Z.roots), Z())
+            self.assertEqual(r * r.conj(), Z(1))
+            self.assertEqual(r.imag_sign(), 1)
+            self.assertEqual((r - r.conj()).real_sign(), 0)
+            self.assertEqual((r + r.conj()).imag_sign(), 0)
+            for j in range(n):
+                self.assertEqual(Z.roots[j] * r, Z.roots[(j + 1) % n])
+                self.assertEqual(
+                    Z.roots[j].imag_sign(),
+                    0 if (2 * j) % n == 0 else 1 if 2 * j < n else -1,
+                )
+
+    def test_board_words(self):
+        # All orders of M notches and M-1 single columns.
+        for k in range(2, 8):
+            for m in range(1, 8):
+                length = k * m
+                board = cells(length - 1)
+                for word in combinations(range(2 * m - 1), m):
+                    starts = tuple(i + j * (k - 2) for j, i in enumerate(word))
+                    occupied = expand(k, tile(length, k, starts))
+                    self.assertEqual(len(set(occupied)), len(occupied))
+                    self.assertEqual(set(occupied), board - missing(length, k, starts))
+
+    def test_invalid_board(self):
+        for starts in [(0, 1, 6), (-1, 3, 6), (0, 3, 7), (0, 6)]:
+            with self.assertRaises(ValueError):
+                tile(9, 3, starts)
+
+    def test_reject_displaced_whole_part(self):
+        # Counts, congruence and area all survive this corruption.
+        data = example(7)
+        data["motions"][0][3].append([0, 1])
+        with self.assertRaisesRegex(ValueError, "Boundary mismatch"):
+            verify(data)
+
+    def test_reject_reversed_loop(self):
+        data = example(5)
+        data["loops"][0].reverse()
+        with self.assertRaisesRegex(ValueError, "positive area"):
+            verify(data)
+
+    def test_reject_self_intersections(self):
+        Z = ring(4)
+        i = Z.roots[1]
+        with self.assertRaisesRegex(ValueError, "Self-intersection"):
+            simple([Z(), Z(3), 3 * i, 3 + 3 * i])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 1200" width="1200" height="1200">
+<title>Regular 6-gon in 36 congruent parts with one part highlighted</title>
+<desc>Each copy of the same path moves as a unit. Copies may be reflected.</desc>
+<defs><path id="one" d="M-44.900000,233.307244 89.800000,-0.000000 -44.900000,-233.307244 -89.800000,-233.307244 44.900000,-0.000000 -89.800000,233.307244Z"/></defs>
+<rect width="1200" height="1200" fill="white"/>
+<g class="all" stroke="#1B1436" stroke-opacity=".28" stroke-width=".51" stroke-linejoin="round">
+<use xlink:href="#one" id="part-1" transform="translate(689.8000000 366.6927562) rotate(-0.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-3" transform="translate(779.6000000 366.6927562) rotate(-0.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-10" transform="translate(510.2000000 288.9236750) rotate(-60.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-4" transform="translate(824.5000000 366.6927562) rotate(-0.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-11" transform="translate(532.6500000 250.0391343) rotate(-60.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-5" transform="translate(869.4000000 366.6927562) rotate(-0.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-12" transform="translate(555.1000000 211.1545937) rotate(-60.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-6" transform="translate(914.3000000 366.6927562) rotate(-0.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-19" transform="translate(510.2000000 833.3072438) rotate(180.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-13" transform="translate(353.0500000 638.8845406) rotate(-120.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-7" transform="translate(442.8500000 405.5772969) rotate(-60.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-20" transform="translate(465.3000000 833.3072438) rotate(180.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-14" transform="translate(330.6000000 600.0000000) rotate(-120.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-8" transform="translate(465.3000000 366.6927562) rotate(-60.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-21" transform="translate(420.4000000 833.3072438) rotate(180.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-15" transform="translate(308.1500000 561.1154594) rotate(-120.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-9" transform="translate(487.7500000 327.8082156) rotate(-60.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-28" transform="translate(689.8000000 911.0763250) rotate(120.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-22" transform="translate(375.5000000 833.3072438) rotate(180.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-16" transform="translate(285.7000000 522.2309187) rotate(-120.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-29" transform="translate(667.3500000 949.9608657) rotate(120.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-23" transform="translate(330.6000000 833.3072438) rotate(180.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-17" transform="translate(263.2500000 483.3463781) rotate(-120.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-30" transform="translate(644.9000000 988.8454063) rotate(120.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-24" transform="translate(285.7000000 833.3072438) rotate(180.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-18" transform="translate(240.8000000 444.4618375) rotate(-120.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-31" transform="translate(846.9500000 561.1154594) rotate(60.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-25" transform="translate(757.1500000 794.4227031) rotate(120.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-32" transform="translate(869.4000000 600.0000000) rotate(60.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-26" transform="translate(734.7000000 833.3072438) rotate(120.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-33" transform="translate(891.8500000 638.8845406) rotate(60.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-27" transform="translate(712.2500000 872.1917844) rotate(120.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-34" transform="translate(914.3000000 677.7690813) rotate(60.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-35" transform="translate(936.7500000 716.6536219) rotate(60.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-36" transform="translate(959.2000000 755.5381625) rotate(60.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-2" transform="translate(734.7000000 366.6927562) rotate(-0.000000000)" fill="#DF1643" stroke="#9D1137" stroke-opacity=".9" stroke-width="1.0"/>
+</g>
+</svg>

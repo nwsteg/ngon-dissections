@@ -11,6 +11,11 @@ next part, preserving their relative positions. Reflections are allowed.
 We take finite unions of closed polygons, permit shared boundaries and require
 disjoint interiors and exact coverage.
 
+[![A seven-pointed pattern of 42 colored parts](gallery/thumbnails/7-42-bars.png)](gallery/7-42/bars.svg)
+[![A single part highlighted in red](gallery/thumbnails/7-42-bars-focus.png)](gallery/7-42/bars-focus.svg)
+
+[Open the heptagon](gallery/7-42/) · [Browse 3 to 12 sides](gallery/) · [Check the coordinates](proof/coordinates.md)
+
 ## Why both formulas work
 
 Qian Tang's [polygon-dissection project](https://github.com/dtq1997/polygon-dissection)
@@ -30,8 +35,9 @@ is the one used above. With $K=mn$, we have $2K=n(2m)$.
 
 Keeping **exactly 42** parts is a different question. This theorem covers
 $n\mid84$, for example a 12-gon or a 21-gon. It is a sufficient condition.
-The theorem makes no claim of impossibility for other side counts or of
-connectedness for any particular drawing.
+Another [sufficient condition](https://github.com/dtq1997/polygon-dissection/blob/193b9d2cac3701e69d65fcc83b49800ff2d9cc60/RegularPolygon/Positive.lean#L17-L19)
+is $42\mid4n$, equivalently $21\mid n$. These tests alone do not rule out
+other side counts.
 
 ## How to build the example
 
@@ -47,3 +53,19 @@ Neither formula gives 42 when $n=7$.
 
 This repository explores explicit examples of the known theorem. The linked
 animation motivates the question. No claim of priority is intended.
+
+## Reproduce the examples
+
+Python 3.10 or later suffices for all the geometric checks.
+
+```sh
+python tools/build.py
+python tools/verify.py
+python tools/figures.py
+python -m unittest discover -s tests -v
+```
+
+Each of the first three commands also accepts a single example. Use
+`python tools/build.py 7`, `python tools/verify.py gallery/7-42/bars.json`
+and `python tools/figures.py 7` for the heptagon.
+Add `--png` to the last command for Inkscape raster exports.

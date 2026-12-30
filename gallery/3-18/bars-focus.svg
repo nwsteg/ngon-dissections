@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 1200" width="1200" height="1200">
+<title>Regular 3-gon in 18 congruent parts with one part highlighted</title>
+<desc>Each copy of the same path moves as a unit. Copies may be reflected.</desc>
+<defs><path id="one" d="M155.538163,89.800000 -155.538163,-89.800000 -155.538163,89.800000Z"/></defs>
+<rect width="1200" height="1200" fill="white"/>
+<g class="all" stroke="#1B1436" stroke-opacity=".28" stroke-width=".51" stroke-linejoin="round">
+<use xlink:href="#one" id="part-1" transform="translate(510.2000000 288.9236750) rotate(-90.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-2" transform="translate(689.8000000 288.9236750) rotate(-270.000000000) scale(-1 1)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-3" transform="translate(689.8000000 600.0000000) rotate(-90.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-4" transform="translate(869.4000000 600.0000000) rotate(-270.000000000) scale(-1 1)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-8" transform="translate(510.2000000 600.0000000) rotate(-270.000000000) scale(-1 1)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-5" transform="translate(869.4000000 911.0763250) rotate(-90.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-9" transform="translate(510.2000000 911.0763250) rotate(-90.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-6" transform="translate(1049.0000000 911.0763250) rotate(-270.000000000) scale(-1 1)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-13" transform="translate(689.8000000 600.0000000) rotate(-270.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-10" transform="translate(689.8000000 911.0763250) rotate(-270.000000000) scale(-1 1)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-14" transform="translate(510.2000000 600.0000000) rotate(-90.000000000) scale(-1 1)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-11" transform="translate(151.0000000 911.0763250) rotate(-90.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-15" transform="translate(869.4000000 911.0763250) rotate(-270.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-12" transform="translate(330.6000000 911.0763250) rotate(-270.000000000) scale(-1 1)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-16" transform="translate(689.8000000 911.0763250) rotate(-90.000000000) scale(-1 1)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-17" transform="translate(510.2000000 911.0763250) rotate(-270.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-18" transform="translate(330.6000000 911.0763250) rotate(-90.000000000) scale(-1 1)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-7" transform="translate(330.6000000 600.0000000) rotate(-90.000000000)" fill="#DF1643" stroke="#9D1137" stroke-opacity=".9" stroke-width="1.0"/>
+</g>
+</svg>

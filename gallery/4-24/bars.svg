@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 1200" width="1200" height="1200">
+<title>Regular 4-gon in 24 congruent parts</title>
+<desc>Each copy of the same path moves as a unit. Copies may be reflected.</desc>
+<defs><path id="one" d="M44.900000,269.400000 44.900000,-269.400000 -44.900000,-269.400000 -44.900000,269.400000Z"/></defs>
+<rect width="1200" height="1200" fill="white"/>
+<style>.all:has(use:hover) use:not(:hover){opacity:.12}</style>
+<g class="all" stroke="#1B1436" stroke-opacity=".28" stroke-width=".51" stroke-linejoin="round">
+<use xlink:href="#one" id="part-1" transform="translate(644.9000000 330.6000000) rotate(-0.000000000)" fill="#174793"/>
+<use xlink:href="#one" id="part-2" transform="translate(734.7000000 330.6000000) rotate(-0.000000000)" fill="#236ED8"/>
+<use xlink:href="#one" id="part-3" transform="translate(824.5000000 330.6000000) rotate(-0.000000000)" fill="#65ADFA"/>
+<use xlink:href="#one" id="part-4" transform="translate(914.3000000 330.6000000) rotate(-0.000000000)" fill="#FA7D7C"/>
+<use xlink:href="#one" id="part-5" transform="translate(1004.1000000 330.6000000) rotate(-0.000000000)" fill="#E0313A"/>
+<use xlink:href="#one" id="part-6" transform="translate(1093.9000000 330.6000000) rotate(-0.000000000)" fill="#A6192F"/>
+<use xlink:href="#one" id="part-7" transform="translate(330.6000000 555.1000000) rotate(-90.000000000)" fill="#A91447"/>
+<use xlink:href="#one" id="part-9" transform="translate(330.6000000 375.5000000) rotate(-90.000000000)" fill="#FF7991"/>
+<use xlink:href="#one" id="part-10" transform="translate(330.6000000 285.7000000) rotate(-90.000000000)" fill="#5AB8DC"/>
+<use xlink:href="#one" id="part-11" transform="translate(330.6000000 195.9000000) rotate(-90.000000000)" fill="#077CBA"/>
+<use xlink:href="#one" id="part-12" transform="translate(330.6000000 106.1000000) rotate(-90.000000000)" fill="#055588"/>
+<use xlink:href="#one" id="part-13" transform="translate(555.1000000 869.4000000) rotate(180.000000000)" fill="#006E8B"/>
+<use xlink:href="#one" id="part-14" transform="translate(465.3000000 869.4000000) rotate(180.000000000)" fill="#009FBE"/>
+<use xlink:href="#one" id="part-15" transform="translate(375.5000000 869.4000000) rotate(180.000000000)" fill="#56D4E1"/>
+<use xlink:href="#one" id="part-16" transform="translate(285.7000000 869.4000000) rotate(180.000000000)" fill="#FAEF5C"/>
+<use xlink:href="#one" id="part-17" transform="translate(195.9000000 869.4000000) rotate(180.000000000)" fill="#EBCC1C"/>
+<use xlink:href="#one" id="part-18" transform="translate(106.1000000 869.4000000) rotate(180.000000000)" fill="#AC8A13"/>
+<use xlink:href="#one" id="part-19" transform="translate(869.4000000 644.9000000) rotate(90.000000000)" fill="#B06D0D"/>
+<use xlink:href="#one" id="part-20" transform="translate(869.4000000 734.7000000) rotate(90.000000000)" fill="#F0A614"/>
+<use xlink:href="#one" id="part-21" transform="translate(869.4000000 824.5000000) rotate(90.000000000)" fill="#FFD457"/>
+<use xlink:href="#one" id="part-22" transform="translate(869.4000000 914.3000000) rotate(90.000000000)" fill="#6992F5"/>
+<use xlink:href="#one" id="part-23" transform="translate(869.4000000 1004.1000000) rotate(90.000000000)" fill="#2950D4"/>
+<use xlink:href="#one" id="part-24" transform="translate(869.4000000 1093.9000000) rotate(90.000000000)" fill="#1B3390"/>
+<use xlink:href="#one" id="part-8" transform="translate(330.6000000 465.3000000) rotate(-90.000000000)" fill="#E52B57"/>
+</g>
+</svg>
