@@ -67,6 +67,12 @@ the fan of inner halves. At $\ell=N/2$ the inner vertices are side
 midpoints, so the final inner halves have zero area. This proves the
 rhombus tiling, including the last layer.
 
+![One rotation region highlighted in a hexagon and a nonagon](proof/rings.svg)
+
+The saturated colors mark one rotation region. The hexagon uses two
+rhombi. The nonagon uses thirteen and the small red triangle near the
+middle of its top side.
+
 ## Even n gives a connected strip
 
 Use $N=n$, $L=m$. For each $\ell=1,\ldots,n/2-1$ take just $Q(0,\ell)$.

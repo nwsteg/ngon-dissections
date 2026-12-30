@@ -38,6 +38,13 @@ $$
 We first tile everything outside the notches, then use the third direction
 to group all the removed cells.
 
+![Three notches at columns 0, 2 and 4 leave room for nine bars](board.svg)
+
+For $L=9$ and $k=3$, the board has 36 cells. The red notches start at
+columns 0, 2 and 4. The remaining 27 cells make nine bars. The red
+cells are covered by the third direction, which can cross from one
+fractional coordinate to another.
+
 ## 2. An elementary board lemma
 
 Place $M$ notches with starts in $[0,L-k]$, spaced at least $k-1$ apart.
