@@ -43,6 +43,11 @@ other side counts.
 
 ## How to build the example
 
+The [geometric proof](construction.md) builds both counts using rhombus
+rings and a [triangle cut](proof/triangle.md). It also gives $mn$ parts
+using rotations and translations alone for $n\ge4$. The films use a
+smaller construction with mirror images for the odd examples.
+
 The [symmetry reduction](reduction.md) explains why a pattern of translated
 patches can give whole congruent parts. For $n=7$, a single prototype, two
 translations of it, a reflection of the three copies and seven rotations give
