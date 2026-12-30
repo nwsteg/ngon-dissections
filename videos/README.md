@@ -15,6 +15,7 @@ its whole part.
 | Polygon | Congruent parts | Video | Coordinates |
 | --- | ---: | --- | --- |
 | Triangle | 18 | [MP4 · 1.2 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/3-18.mp4) | [JSON](../gallery/3-18/bars.json) |
+| Square | 24 | [MP4 · 1.0 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/4-24.mp4) | [JSON](../gallery/4-24/bars.json) |
 | Pentagon | 30 | [MP4 · 9.6 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/5-30.mp4) | [JSON](../gallery/5-30/bars.json) |
 | Hexagon | 36 | [MP4 · 2.1 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/6-36.mp4) | [JSON](../gallery/6-36/bars.json) |
 | Heptagon | 42 | [MP4 · 10.1 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/7-42.mp4) | [JSON](../gallery/7-42/bars.json) |
@@ -25,7 +26,7 @@ its whole part.
 
 ## How the films work
 
-Each silent dissection loop begins with a regular polygon. The parts separate,
+Each silent dissection loop in the tables begins with a regular polygon. The parts separate,
 turn to face the same way and line up. At 3.9 seconds the copies occupy
 a grid. At 5.8 seconds they sit exactly on top of one another. Watch one
 color to see which patches belong together.
