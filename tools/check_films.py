@@ -6,7 +6,7 @@ import subprocess
 from pathlib import Path
 
 
-def check(path):
+def check(path, seconds=9):
     streams = json.loads(
         subprocess.check_output(
             ["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(path)]
@@ -22,15 +22,19 @@ def check(path):
         "codec_name": "h264",
         "pix_fmt": "yuv420p",
         "avg_frame_rate": "60/1",
-        "nb_frames": "540",
+        "nb_frames": str(60 * seconds),
         "height": size,
     }.items():
         if stream[key] != value:
             raise ValueError(f"Unexpected {key} in {path}")
-    if float(stream["duration"]) != 9:
+    if float(stream["duration"]) != seconds:
         raise ValueError("Unexpected clip duration")
     # Decode all frames and retain a small set of images for visual checks.
-    samples = [0, 135, 231, 285, 351, 445, 539]
+    samples = (
+        [0, 135, 231, 285, 351, 445, 539]
+        if seconds == 9
+        else [0, 100, 155, 263, 339, 399, 490, 597, 706, 790, 845, 972, 1079]
+    )
     select = "+".join(f"eq(n\\,{i})" for i in samples)
     side = 180
     pixels = subprocess.check_output(
@@ -74,7 +78,7 @@ def check(path):
     if diff > 2:
         raise ValueError("Visible loop seam")
     print(
-        f"{path.name}: {size}x{size}, 60 fps, 540 frames. Mean seam difference {diff:.3f}/255.",
+        f"{path.name}: {size}x{size}, 60 fps, {60 * seconds} frames. Mean seam difference {diff:.3f}/255.",
         flush=True,
     )
     return frames
@@ -82,6 +86,8 @@ def check(path):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--seconds", type=int, choices=[9, 18], default=9)
     parser.add_argument("paths", nargs="+", type=Path)
-    for path in parser.parse_args().paths:
-        check(path)
+    args = parser.parse_args()
+    for path in args.paths:
+        check(path, args.seconds)

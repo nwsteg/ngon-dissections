@@ -65,6 +65,24 @@ copies together. A mirrored part turns over like a sheet of paper, seen in
 orthographic projection. The completed dissection is exact. During the
 demonstration parts can pass over one another.
 
+## Beyond the heptagon
+
+The [18-second animation](../tools/showcase.py) follows a red part through
+two translations and a reflection. Four polygons then fill up together.
+At 10 seconds, count six rows in each grid and one column per side. At
+11.7 seconds, each grid has collapsed into a single stack. The four stacks
+show four different prototypes. The closing view spans five to thirteen
+sides before returning to the opening heptagon.
+
+To render the short separately, install the dependencies below and Open Sans
+in Regular, Semibold, Bold and Bold Italic. Use `--fonts` to specify the
+folder containing the TTF files if needed.
+
+```sh
+python tools/showcase.py
+python tools/check_films.py --seconds 18 build/beyond-the-heptagon.mp4
+```
+
 ## Reproduce the films
 
 The renderer reads the [coordinate files](../gallery/) directly. The geometry
