@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from boards import cells, expand, missing, tile
-from build import EXAMPLES, construct, directory
+from build import EXAMPLES, FIXED, construct, directory
 from cyclo import ring
 from odd import word
 from verify import simple, verify
@@ -26,6 +26,14 @@ class Geometry(unittest.TestCase):
                 self.assertEqual(data, construct(n))
                 self.assertEqual(6 * n, data["k"])
                 verify(data)
+
+    def test_same_count(self):
+        for n in FIXED:
+            with self.subTest(n=n):
+                saved = json.loads((directory(n, 42) / "bars.json").read_text())
+                self.assertEqual(saved, construct(n, 42))
+                self.assertEqual(saved["k"], 42)
+                verify(saved)
 
     def test_ring(self):
         for n in range(3, 25):
@@ -45,16 +53,16 @@ class Geometry(unittest.TestCase):
 
     def test_triple_rule(self):
         # Joins can see only two places into the next word, always 02.
-        for h in range(1,10):
-            digits=list(map(int,word(h)+"02"))
-            self.assertEqual(len(digits),2*h+3)
-            self.assertEqual(digits[:2],[0,2])
-            self.assertLess(digits[2*h-1],5)
-            carries=[0,1]*h+[1,0]
-            for j in range(2*h+1):
-                for delta in (1,2):
-                    gap=digits[j]+sum(carries[j:j+delta])-digits[j+delta]
-                    self.assertGreaterEqual(abs(gap),2,(h,j,delta))
+        for h in range(1, 10):
+            digits = list(map(int, word(h) + "02"))
+            self.assertEqual(len(digits), 2 * h + 3)
+            self.assertEqual(digits[:2], [0, 2])
+            self.assertLess(digits[2 * h - 1], 5)
+            carries = [0, 1] * h + [1, 0]
+            for j in range(2 * h + 1):
+                for delta in (1, 2):
+                    gap = digits[j] + sum(carries[j : j + delta]) - digits[j + delta]
+                    self.assertGreaterEqual(abs(gap), 2, (h, j, delta))
 
     def test_board_words(self):
         # All orders of M notches and M-1 single columns.
@@ -62,8 +70,8 @@ class Geometry(unittest.TestCase):
             for m in range(1, 8):
                 length = k * m
                 board = cells(length - 1)
-                for word in combinations(range(2 * m - 1), m):
-                    starts = tuple(i + j * (k - 2) for j, i in enumerate(word))
+                for pattern in combinations(range(2 * m - 1), m):
+                    starts = tuple(i + j * (k - 2) for j, i in enumerate(pattern))
                     occupied = expand(k, tile(length, k, starts))
                     self.assertEqual(len(set(occupied)), len(occupied))
                     self.assertEqual(set(occupied), board - missing(length, k, starts))

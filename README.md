@@ -35,8 +35,9 @@ is the one used above. With $K=mn$, we have $2K=n(2m)$.
 | Octagon | 48 | 56 |
 | Nonagon | 54 | 72 |
 
-Keeping **exactly 42** parts is a different question. This theorem covers
-$n\mid84$, for example a 12-gon or a 21-gon. It is a sufficient condition.
+The [fixed-count gallery](gallery/#hold-the-count-at-42) shows **exactly 42**
+parts in a hexagon, heptagon, 12-gon and 14-gon. For this count the
+theorem covers any $n\mid84$, including the 21-gon.
 Another [sufficient condition](https://github.com/dtq1997/polygon-dissection/blob/193b9d2cac3701e69d65fcc83b49800ff2d9cc60/RegularPolygon/Positive.lean#L17-L19)
 is $42\mid4n$, equivalently $21\mid n$. These tests alone do not rule out
 other side counts.
@@ -69,8 +70,10 @@ Python 3.10 or later suffices for all the geometric checks.
 
 ```sh
 python tools/build.py
+python tools/build.py --fixed
 python tools/verify.py
 python tools/figures.py
+python tools/figures.py --fixed
 python -m unittest discover -s tests -v
 ```
 

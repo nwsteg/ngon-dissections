@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 1200" width="1200" height="1200">
+<title>Regular 6-gon in 42 congruent parts</title>
+<desc>Each copy of the same path moves as a unit. Copies may be reflected.</desc>
+<defs><path id="one" d="M-48.107143,233.307244 86.592857,-0.000000 -48.107143,-233.307244 -86.592857,-233.307244 48.107143,-0.000000 -86.592857,233.307244Z"/></defs>
+<rect width="1200" height="1200" fill="white"/>
+<style>.all:has(use:hover) use:not(:hover){opacity:.12}</style>
+<g class="all" stroke="#1B1436" stroke-opacity=".28" stroke-width=".51" stroke-linejoin="round">
+<use xlink:href="#one" id="part-1" transform="translate(686.5928571 366.6927562) rotate(-0.000000000)" fill="#A91447"/>
+<use xlink:href="#one" id="part-8" transform="translate(441.2464286 408.3547640) rotate(-60.000000000)" fill="#236ED8"/>
+<use xlink:href="#one" id="part-3" transform="translate(763.5642857 366.6927562) rotate(-0.000000000)" fill="#FF7991"/>
+<use xlink:href="#one" id="part-9" transform="translate(460.4892857 375.0251578) rotate(-60.000000000)" fill="#65ADFA"/>
+<use xlink:href="#one" id="part-15" transform="translate(354.6535714 641.6620078) rotate(-120.000000000)" fill="#FF9F61"/>
+<use xlink:href="#one" id="part-4" transform="translate(802.0500000 366.6927562) rotate(-0.000000000)" fill="#C793F5"/>
+<use xlink:href="#one" id="part-10" transform="translate(479.7321429 341.6955515) rotate(-60.000000000)" fill="#5AB8DC"/>
+<use xlink:href="#one" id="part-16" transform="translate(335.4107143 608.3324016) rotate(-120.000000000)" fill="#FAEF5C"/>
+<use xlink:href="#one" id="part-22" transform="translate(513.4071429 833.3072438) rotate(180.000000000)" fill="#61D5BA"/>
+<use xlink:href="#one" id="part-5" transform="translate(840.5357143 366.6927562) rotate(-0.000000000)" fill="#9254CA"/>
+<use xlink:href="#one" id="part-11" transform="translate(498.9750000 308.3659453) rotate(-60.000000000)" fill="#077CBA"/>
+<use xlink:href="#one" id="part-17" transform="translate(316.1678571 575.0027953) rotate(-120.000000000)" fill="#EBCC1C"/>
+<use xlink:href="#one" id="part-23" transform="translate(474.9214286 833.3072438) rotate(180.000000000)" fill="#13A39F"/>
+<use xlink:href="#one" id="part-29" transform="translate(758.7535714 791.6452360) rotate(120.000000000)" fill="#E0313A"/>
+<use xlink:href="#one" id="part-6" transform="translate(879.0214286 366.6927562) rotate(-0.000000000)" fill="#593388"/>
+<use xlink:href="#one" id="part-12" transform="translate(518.2178571 275.0363390) rotate(-60.000000000)" fill="#055588"/>
+<use xlink:href="#one" id="part-18" transform="translate(296.9250000 541.6731891) rotate(-120.000000000)" fill="#AC8A13"/>
+<use xlink:href="#one" id="part-24" transform="translate(436.4357143 833.3072438) rotate(180.000000000)" fill="#096E6B"/>
+<use xlink:href="#one" id="part-30" transform="translate(739.5107143 824.9748422) rotate(120.000000000)" fill="#A6192F"/>
+<use xlink:href="#one" id="part-7" transform="translate(917.5071429 366.6927562) rotate(-0.000000000)" fill="#174793"/>
+<use xlink:href="#one" id="part-36" transform="translate(845.3464286 558.3379922) rotate(60.000000000)" fill="#1B3390"/>
+<use xlink:href="#one" id="part-13" transform="translate(537.4607143 241.7067328) rotate(-60.000000000)" fill="#B34714"/>
+<use xlink:href="#one" id="part-19" transform="translate(277.6821429 508.3435828) rotate(-120.000000000)" fill="#48308B"/>
+<use xlink:href="#one" id="part-25" transform="translate(397.9500000 833.3072438) rotate(180.000000000)" fill="#006E8B"/>
+<use xlink:href="#one" id="part-31" transform="translate(720.2678571 858.3044485) rotate(120.000000000)" fill="#B06D0D"/>
+<use xlink:href="#one" id="part-37" transform="translate(864.5892857 591.6675984) rotate(60.000000000)" fill="#057059"/>
+<use xlink:href="#one" id="part-14" transform="translate(556.7035714 208.3771265) rotate(-60.000000000)" fill="#F26430"/>
+<use xlink:href="#one" id="part-20" transform="translate(258.4392857 475.0139765) rotate(-120.000000000)" fill="#7B51CE"/>
+<use xlink:href="#one" id="part-26" transform="translate(359.4642857 833.3072438) rotate(180.000000000)" fill="#009FBE"/>
+<use xlink:href="#one" id="part-32" transform="translate(701.0250000 891.6340547) rotate(120.000000000)" fill="#F0A614"/>
+<use xlink:href="#one" id="part-38" transform="translate(883.8321429 624.9972047) rotate(60.000000000)" fill="#0DA686"/>
+<use xlink:href="#one" id="part-21" transform="translate(239.1964286 441.6843703) rotate(-120.000000000)" fill="#B692FA"/>
+<use xlink:href="#one" id="part-27" transform="translate(320.9785714 833.3072438) rotate(180.000000000)" fill="#56D4E1"/>
+<use xlink:href="#one" id="part-33" transform="translate(681.7821429 924.9636610) rotate(120.000000000)" fill="#FFD457"/>
+<use xlink:href="#one" id="part-39" transform="translate(903.0750000 658.3268109) rotate(60.000000000)" fill="#5ED9A6"/>
+<use xlink:href="#one" id="part-28" transform="translate(282.4928571 833.3072438) rotate(180.000000000)" fill="#FA7D7C"/>
+<use xlink:href="#one" id="part-34" transform="translate(662.5392857 958.2932672) rotate(120.000000000)" fill="#6992F5"/>
+<use xlink:href="#one" id="part-40" transform="translate(922.3178571 691.6564172) rotate(60.000000000)" fill="#FABB65"/>
+<use xlink:href="#one" id="part-35" transform="translate(643.2964286 991.6228735) rotate(120.000000000)" fill="#2950D4"/>
+<use xlink:href="#one" id="part-41" transform="translate(941.5607143 724.9860235) rotate(60.000000000)" fill="#ED8A37"/>
+<use xlink:href="#one" id="part-42" transform="translate(960.8035714 758.3156297) rotate(60.000000000)" fill="#AF661A"/>
+<use xlink:href="#one" id="part-2" transform="translate(725.0785714 366.6927562) rotate(-0.000000000)" fill="#E52B57"/>
+</g>
+</svg>

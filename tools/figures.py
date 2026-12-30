@@ -4,7 +4,7 @@ from argparse import ArgumentParser
 from math import degrees
 from subprocess import run
 
-from build import EXAMPLES, ROOT, directory
+from build import EXAMPLES, FIXED, ROOT, directory
 from scene import load_scene
 
 
@@ -52,14 +52,14 @@ def svg(scene, focus):
     return "\n".join(out) + "\n"
 
 
-def generate(n, png=False):
-    scene = load_scene(n)
+def generate(n, png=False, k=None):
+    scene = load_scene(n, k)
     for focus in (False, True):
         name = "bars-focus" if focus else "bars"
-        path = directory(n) / (name + ".svg")
+        path = directory(n, k) / (name + ".svg")
         path.write_text(svg(scene, focus))
         if png:
-            thumb = ROOT / "gallery" / "thumbnails" / f"{n}-{6 * n}-{name}.png"
+            thumb = ROOT / "gallery" / "thumbnails" / f"{n}-{scene.k}-{name}.png"
             thumb.parent.mkdir(exist_ok=True)
             for width, target in [(1200, path.with_suffix(".png")), (312, thumb)]:
                 run(
@@ -77,6 +77,13 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("n", nargs="*", type=int, default=EXAMPLES)
     parser.add_argument("--png", action="store_true")
+    parser.add_argument(
+        "--fixed", action="store_true", help="Render the three extra 42-part examples"
+    )
     args = parser.parse_args()
-    for n in args.n:
-        generate(n, args.png)
+    if args.fixed:
+        for n in FIXED:
+            generate(n, args.png, 42)
+    else:
+        for n in args.n:
+            generate(n, args.png)

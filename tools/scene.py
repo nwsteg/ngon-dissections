@@ -110,7 +110,9 @@ class Scene:
         radius = max(abs(z - pivot) for z in points)
         self.spot = 0.775 / max(w, h)
         self.radius = radius
-        if n % 2:
+        if k == 42:
+            cols = 7
+        elif n % 2:
             cols = n if n > 3 else 6
         else:
             cols = max(
@@ -131,7 +133,12 @@ class Scene:
             # Assign row by offset and column by sector. Mirrored rows alternate.
             ix = i // 6 if n != 3 else i % cols
             j = i % 6
-            if n > 3 and cols == n:
+            if k == 42 and n != 7:
+                if n == 14:
+                    row, col = 2 * (i % 3) + (i // 3) % 2, i // 6
+                else:
+                    row, col = divmod(i, 7)
+            elif n > 3 and cols == n:
                 row, col = (2 * (j % 3) + ref if n % 2 else j), ix
             elif n > 3 and cols == n * 2:
                 row, col = j // 2, 2 * ix + j % 2
@@ -141,7 +148,8 @@ class Scene:
                 0.924 * ((col + 0.5) / cols - 0.5), 0.916 * (0.5 - (row + 0.5) / rows)
             )
             wave = (col / max(cols - 1, 1) + row / max(rows - 1, 1)) / 2
-            if n not in ORDER:
+            palette = 7 if k == 42 else n
+            if palette not in ORDER:
                 # Successive sectors take well-separated hues.
                 h = (ix * 0.6180339887498949 + 0.956 + 0.075 * (j // 3)) % 1
                 rgb = hsv_to_rgb(
@@ -151,16 +159,16 @@ class Scene:
                 while f"{value:06X}" in used:
                     value = (value + 1) % 16777216
                 color = f"{value:06X}"
-            elif n > 3:
-                color_group = (ix + (j // 3) * ((n - 1) // 2)) % n
-                ink = ORDER[n][color_group]
+            elif palette > 3:
+                color_group = (ix + (j // 3) * ((palette - 1) // 2)) % palette
+                ink = ORDER[palette][color_group]
                 shade = [0, 1, 2, 2, 1, 0][j]
                 color = INKS[ink][shade]
-                if n % 2 == 0 and n <= 6:
+                if palette % 2 == 0 and palette <= 6:
                     color = INKS[ORDER[n][(ix + (j // 3)) % n]][shade]
             else:
                 color = INKS[[0, 1, 2, 3, 4, 6][col]][row]
-            if j >= 3 and n > 3 and n in ORDER:
+            if j >= 3 and palette > 3 and palette in ORDER:
                 # A nearby hue for the other half of each sector.
                 h, sat, v = rgb_to_hsv(*(c / 255 for c in bytes.fromhex(color)))
                 rgb = hsv_to_rgb((h + 0.031) % 1, sat * 0.96, min(1, v * 0.98))
@@ -226,8 +234,12 @@ class Scene:
         return Pose(center * zoom, angle, size * zoom, flip)
 
 
-def load_scene(n):
+def load_scene(n, k=None):
     root = Path(__file__).resolve().parents[1]
     return Scene(
-        json.loads((root / "gallery" / f"{n}-{6 * n}" / "bars.json").read_text())
+        json.loads(
+            (
+                root / "gallery" / f"{n}-{6 * n if k is None else k}" / "bars.json"
+            ).read_text()
+        )
     )

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 1200" width="1200" height="1200">
+<title>Regular 14-gon in 42 congruent parts with one part highlighted</title>
+<desc>Each copy of the same path moves as a unit. Copies may be reflected.</desc>
+<defs><path id="one" d="M-84.744050,262.645580 23.276963,210.625401 98.029823,116.888279 124.708810,-0.000000 98.029823,-116.888279 23.276963,-210.625401 -84.744050,-262.645580 -124.708810,-262.645580 -16.687797,-210.625401 58.065063,-116.888279 84.744050,-0.000000 58.065063,116.888279 -16.687797,210.625401 -124.708810,262.645580Z"/></defs>
+<rect width="1200" height="1200" fill="white"/>
+<g class="all" stroke="#1B1436" stroke-opacity=".28" stroke-width=".51" stroke-linejoin="round">
+<use xlink:href="#one" id="part-1" transform="translate(724.7088101 337.3544205) rotate(-0.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-7" transform="translate(472.4100885 338.7418858) rotate(-51.428571429)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-4" transform="translate(598.4011093 309.2553847) rotate(-25.714285714)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-13" transform="translate(316.1891726 536.8620398) rotate(-102.857142857)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-10" transform="translate(371.6898144 419.9737605) rotate(-77.142857143)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-19" transform="translate(373.6835985 782.5263656) rotate(-154.285714286)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-16" transform="translate(316.9007459 666.2555665) rotate(-128.571428571)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-8" transform="translate(497.3277086 307.4961784) rotate(-51.428571429)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-5" transform="translate(634.4081136 291.9153253) rotate(-25.714285714)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-25" transform="translate(601.5988907 890.7446153) rotate(154.285714286)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-22" transform="translate(475.2911899 862.6455795) rotate(180.000000000)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-14" transform="translate(307.2961769 497.8992801) rotate(-102.857142857)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-11" transform="translate(380.5828100 381.0110007) rotate(-77.142857143)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-3" transform="translate(804.6383295 337.3544205) rotate(-0.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-31" transform="translate(828.3101856 780.0262395) rotate(102.857142857)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-28" transform="translate(727.5899115 861.2581142) rotate(128.571428571)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-20" transform="translate(337.6765941 765.1863063) rotate(-154.285714286)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-17" transform="translate(291.9831258 635.0098591) rotate(-128.571428571)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-9" transform="translate(522.2453287 276.2504711) rotate(-51.428571429)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-6" transform="translate(670.4151180 274.5752660) rotate(-25.714285714)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-37" transform="translate(883.0992541 533.7444335) rotate(51.428571429)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-34" transform="translate(883.8108274 663.1379602) rotate(77.142857143)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-26" transform="translate(565.5918864 908.0846747) rotate(154.285714286)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-23" transform="translate(435.3264302 862.6455795) rotate(180.000000000)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-15" transform="translate(298.4031813 458.9365203) rotate(-102.857142857)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-12" transform="translate(389.4758057 342.0482410) rotate(-77.142857143)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-40" transform="translate(826.3164015 417.4736344) rotate(25.714285714)" fill="#DDDFE6" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-32" transform="translate(819.4171900 818.9889993) rotate(102.857142857)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-29" transform="translate(702.6722914 892.5038216) rotate(128.571428571)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-21" transform="translate(301.6695898 747.8462469) rotate(-154.285714286)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-18" transform="translate(267.0655056 603.7641518) rotate(-128.571428571)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-38" transform="translate(908.0168742 564.9901409) rotate(51.428571429)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-35" transform="translate(892.7038231 702.1007199) rotate(77.142857143)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-27" transform="translate(529.5848820 925.4247340) rotate(154.285714286)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-24" transform="translate(395.3616705 862.6455795) rotate(180.000000000)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-41" transform="translate(862.3234059 434.8136937) rotate(25.714285714)" fill="#E7E8EE" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-33" transform="translate(810.5241943 857.9517590) rotate(102.857142857)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-30" transform="translate(677.7546713 923.7495289) rotate(128.571428571)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-39" transform="translate(932.9344944 596.2358482) rotate(51.428571429)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-36" transform="translate(901.5968187 741.0634797) rotate(77.142857143)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-42" transform="translate(898.3304102 452.1537531) rotate(25.714285714)" fill="#F0F1F5" stroke="white" stroke-opacity=".84"/>
+<use xlink:href="#one" id="part-2" transform="translate(764.6735698 337.3544205) rotate(-0.000000000)" fill="#DF1643" stroke="#9D1137" stroke-opacity=".9" stroke-width="1.0"/>
+</g>
+</svg>

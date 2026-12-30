@@ -22,3 +22,23 @@ The number of outlines counts simple loops in the certificate. Two loops
 can meet at a vertex. Each linked part count opens the exact data.
 
 [Heptagon construction](7-42/) · [How verification works](../proof/coordinates.md)
+
+## Hold the count at 42
+
+Here the side count changes and the part count stays fixed. In the 12-gon,
+the two highlighted strips are a single part. The heptagon is the same one
+as in the six-per-side gallery above.
+
+| Sides | Outlines per part | Full dissection | One part |
+| ---: | ---: | :---: | :---: |
+| [6](6-42/bars.json) | 1 | [<img src="6-42/bars.svg" width="200" alt="Hexagon">](6-42/bars.svg) | [<img src="6-42/bars-focus.svg" width="200" alt="One part in the hexagon">](6-42/bars-focus.svg) |
+| [7](7-42/bars.json) | 90 | [<img src="7-42/bars.svg" width="200" alt="Heptagon">](7-42/bars.svg) | [<img src="7-42/bars-focus.svg" width="200" alt="One part in the heptagon">](7-42/bars-focus.svg) |
+| [12](12-42/bars.json) | 2 | [<img src="12-42/bars.svg" width="200" alt="Dodecagon">](12-42/bars.svg) | [<img src="12-42/bars-focus.svg" width="200" alt="One paired part in the dodecagon">](12-42/bars-focus.svg) |
+| [14](14-42/bars.json) | 1 | [<img src="14-42/bars.svg" width="200" alt="14-gon">](14-42/bars.svg) | [<img src="14-42/bars-focus.svg" width="200" alt="One part in the 14-gon">](14-42/bars-focus.svg) |
+
+Use seven translates per rotation in the hexagon and three in the 14-gon.
+In the 12-gon, seven translates times twelve rotations give 84 strips.
+If the first strip is $F$, pair $F+j$ with $-F-(6-j)$. The pair is just
+the translate $(F\cup(-F-6))+j$. The second strip belongs to the
+opposite rotation, at position $6-j$. The first six rotations and seven
+positions now give $6\cdot7=42$ congruent pairs, each strip used once.

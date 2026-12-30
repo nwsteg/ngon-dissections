@@ -10,22 +10,31 @@ from odd import odd
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = tuple(range(3, 14))
+FIXED = (6, 12, 14)
 
 
-def directory(n):
-    return ROOT / "gallery" / f"{n}-{6 * n}"
+def directory(n, k=None):
+    return ROOT / "gallery" / f"{n}-{6 * n if k is None else k}"
 
 
-def even(n):
-    """A chain of rhombi, sliced into six translated strips."""
+def even(n, k):
+    """Slice a chain of rhombi. Pair opposite strips if n divides only 2k."""
+    if k < 1 or (2 * k) % n:
+        raise ValueError("The even construction requires n to divide 2k")
+    paired = (k % n) != 0
+    m = (2 * k if paired else k) // n
     Z = ring(n)
     r = Z.roots
     chain = [Z()]
     for l in range(1, n // 2):
-        chain.append(chain[-1] + 6 * r[l])
+        chain.append(chain[-1] + m * r[l])
     shape = [*chain, *(z + 1 for z in reversed(chain))]
-    motions = [[i, 0, 1, (j * r[i]).terms()] for i in range(n) for j in range(6)]
-    return chain[-1] + 6, [shape[::-1]], motions
+    loops = [shape[::-1]]
+    if paired:
+        # j on this chain is paired with m-1-j on the opposite chain.
+        loops.append([-z - (m - 1) for z in loops[0]])
+    motions = [[i, 0, 1, (j * r[i]).terms()] for i in range(k // m) for j in range(m)]
+    return chain[-1] + m, loops, motions
 
 
 def triangle():
@@ -42,19 +51,22 @@ def triangle():
     return Z(6), [[Z(), u, Z(-3)]], motions
 
 
-def construct(n):
+def construct(n, k=None):
     if type(n) is not int or n < 3:
         raise ValueError("Expected at least 3 sides")
+    k = 6 * n if k is None else k
+    if n % 2 and k != 6 * n:
+        raise ValueError("The odd generator implements six parts per side")
     if n == 3:
         vertex, loops, motions = triangle()
     elif n % 2 == 0:
-        vertex, loops, motions = even(n)
+        vertex, loops, motions = even(n, k)
     else:
         vertex, patches, motions = odd(n)
         loops = merge(patches)
     return {
         "n": n,
-        "k": 6 * n,
+        "k": k,
         "first_vertex": vertex.terms(),
         "loops": [[p.terms() for p in loop] for loop in loops],
         "holes": [],
@@ -62,8 +74,8 @@ def construct(n):
     }
 
 
-def write(n, folder):
-    data = construct(n)
+def write(n, folder, k=None):
+    data = construct(n, k)
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / "bars.json"
     path.write_text(json.dumps(data, separators=(",", ":")) + "\n")
@@ -77,5 +89,13 @@ def write(n, folder):
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("n", nargs="*", type=int, default=EXAMPLES)
-    for n in parser.parse_args().n:
-        write(n, directory(n))
+    parser.add_argument(
+        "--fixed", action="store_true", help="Generate the three extra 42-part examples"
+    )
+    args = parser.parse_args()
+    if args.fixed:
+        for n in FIXED:
+            write(n, directory(n, 42), 42)
+    else:
+        for n in args.n:
+            write(n, directory(n))

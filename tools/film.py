@@ -83,7 +83,7 @@ class Film:
             c.scale(pose.scale * pose.flip, pose.scale)
             c.drawPath(self.path, self.fills[p.i])
             # Hairlines keep the smallest patches visible in the distant grid.
-            if (scene.n==5 or (scene.n%2 and scene.n>=9)) and 1.25 < t < 5.2:
+            if (scene.n == 5 or (scene.n % 2 and scene.n >= 9)) and 1.25 < t < 5.2:
                 ink = self.fills[p.i]
                 edge = skia.Paint(
                     Color=ink.getColor(),
