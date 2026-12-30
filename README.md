@@ -13,9 +13,9 @@ $n$-gon admits $mn$ congruent parts for every positive integer $m$.**
   </a>
 </p>
 
-[**Download the heptagon video**](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/7-42.mp4) · [All videos](videos/) · [Still images](gallery/) · [Interactive player](https://github.com/nwsteg/ngon-dissections/raw/refs/heads/main/explore.html)
+[**Download the heptagon video**](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/7-42.mp4) · [How 42 fits](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/how-42-fits.mp4) · [All films](videos/) · [Still images](gallery/)
 
-**Watch one color.** At 3.9 seconds all 42 copies face the same way.
+**Watch one color in the heptagon loop.** At 3.9 seconds all 42 copies face the same way.
 At 5.8 seconds they line up exactly, revealing a single part. Its patches
 can be far apart. They must all move together, keeping their relative
 positions. Reflections are allowed.
@@ -47,9 +47,20 @@ is the one used above. With $K=mn$, we have $2K=n(2m)$.
 | Octagon | 48 | 56 |
 | Nonagon | 54 | 72 |
 
+[Compare the pentagon through octagon](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/six-per-side.mp4)
+to see how $6n$ changes with $n$. The even examples use connected strips.
+The odd examples in this comparison use separated patches.
+
+## Keeping exactly 42 parts
+
 The [fixed-count gallery](gallery/#hold-the-count-at-42) shows **exactly 42**
-parts in a hexagon, heptagon, 12-gon and 14-gon. For this count the
-theorem covers any $n\mid84$, including the 21-gon.
+parts in a hexagon, heptagon, 12-gon and 14-gon.
+[See all four in sync](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/forty-two.mp4).
+
+For this count the theorem covers any $n\mid84$. A 21-gon is particularly
+simple. Join the center to all the vertices and side midpoints to obtain
+42 congruent right triangles.
+
 Another [sufficient condition](https://github.com/dtq1997/polygon-dissection/blob/193b9d2cac3701e69d65fcc83b49800ff2d9cc60/RegularPolygon/Positive.lean#L17-L19)
 is $42\mid4n$, equivalently $21\mid n$. These tests alone do not rule out
 other side counts.
@@ -110,14 +121,15 @@ Add `--png` to the last command for Inkscape raster exports.
 The generator accepts any integer $n\ge3$. Even side counts use a chain of
 rhombi. For odd side counts beyond the small filmed layouts, a
 [repeating digit rule](proof/triples.md) solves the corner triangle
-without a new search. For example, generate a 13-gon in 78 parts with
+without a new search. To go beyond the gallery, build the 15-gon in 90 parts.
 
 ```sh
-python tools/build.py 13
-python tools/verify.py gallery/13-78/bars.json
-python tools/figures.py 13
+python tools/build.py 15
+python tools/verify.py gallery/15-90/bars.json
+python tools/figures.py 15
 ```
 
+See [three additional checks](proof/coordinates.md#beyond-the-gallery) for 15, 16 and 17 sides.
 Large odd inputs can be expensive. The number of fractional intervals
 grows quadratically with the side count, and the exact coordinates also
 become longer. See [video instructions](videos/) for animation.

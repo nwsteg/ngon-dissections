@@ -87,3 +87,32 @@ That program uses polynomial remainders and tests parallelism directly.
 It checks the boundary identity and the omitted-copy control. Our additional
 simplicity and orientation tests supply the hypotheses of the winding-number
 argument. Neither checker relies on the PNGs, videos or screen coordinates.
+
+## Beyond the gallery
+
+The same generator and both checkers were run for three side counts
+outside the film collection. Each row describes **one** part before
+making the congruent copies.
+
+| Sides | Parts | Outlines in one part | Corners in one part |
+| ---: | ---: | ---: | ---: |
+| 15 | 90 | 441 | 1,829 |
+| 16 | 96 | 1 | 16 |
+| 17 | 102 | 524 | 2,189 |
+
+The 15-gon and 17-gon use the [repeating digit rule](triples.md).
+Both verifiers found exact cancellation and detected the omitted copy
+in each case. To reproduce this check with the sibling checkout above, run
+
+```sh
+python tools/build.py 15 16 17
+for example in 15-90 16-96 17-102
+do
+    python tools/verify.py "gallery/$example/bars.json"
+    python ../polygon-dissection/gallery/check.py "gallery/$example/bars.json"
+done
+```
+
+To generate a loop for one of these examples, install the [film
+dependencies](../videos/#reproduce-the-films) and run
+`python tools/film.py 15 --size 1440`.

@@ -1,5 +1,7 @@
 # Six congruent parts per side
 
+[Watch the animations](../videos/) · [Compare 5 to 8 sides](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/six-per-side.mp4)
+
 Follow one color through each drawing. In the right column the highlighted
 patches form one copy of the prototype. Open a full-color SVG on its own
 and hover over a patch to see the rest of that part in a supporting browser.
@@ -24,6 +26,8 @@ can meet at a vertex. Each linked part count opens the exact data.
 [Heptagon construction](7-42/) · [How verification works](../proof/coordinates.md)
 
 ## Hold the count at 42
+
+[Watch all four polygons in sync](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/forty-two.mp4)
 
 Here the side count changes and the part count stays fixed. In the 12-gon,
 the two highlighted strips are a single part. The heptagon is the same one
