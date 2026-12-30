@@ -1,4 +1,4 @@
-"""Decode the 1440p square masters, check timing, edges, and the loop seam."""
+"""Decode the square films and check timing, sample margins and the loop seam."""
 
 import argparse
 import json
@@ -15,13 +15,15 @@ def check(path):
     if len(streams) != 1:
         raise ValueError("Expected one silent video stream")
     stream = streams[0]
+    size = stream["width"]
+    if size not in (1080, 1440):
+        raise ValueError("Expected a 1080 or 1440 square export")
     for key, value in {
         "codec_name": "h264",
         "pix_fmt": "yuv420p",
         "avg_frame_rate": "60/1",
         "nb_frames": "540",
-        "width": 1440,
-        "height": 1440,
+        "height": size,
     }.items():
         if stream[key] != value:
             raise ValueError(f"Unexpected {key} in {path}")
@@ -72,9 +74,10 @@ def check(path):
     if diff > 2:
         raise ValueError("Visible loop seam")
     print(
-        f"{path.name}: 1440x1440, 60 fps, 540 frames. Mean seam difference {diff:.3f}/255.",
+        f"{path.name}: {size}x{size}, 60 fps, 540 frames. Mean seam difference {diff:.3f}/255.",
         flush=True,
     )
+    return frames
 
 
 if __name__ == "__main__":

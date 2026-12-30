@@ -14,6 +14,8 @@ disjoint interiors and exact coverage.
 [![A seven-pointed pattern of 42 colored parts](gallery/thumbnails/7-42-bars.png)](gallery/7-42/bars.svg)
 [![A single part highlighted in red](gallery/thumbnails/7-42-bars-focus.png)](gallery/7-42/bars-focus.svg)
 
+[**Download the heptagon video**](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/7-42.mp4) · [All videos](videos/)
+
 [Open the heptagon](gallery/7-42/) · [Browse 3 to 12 sides](gallery/) · [Check the coordinates](proof/coordinates.md)
 
 ## Why both formulas work
@@ -50,6 +52,8 @@ For comparison, joining the center to the vertices and optionally to the
 side midpoints gives $n$ or $2n$ triangles. Drawing parallels to subdivide
 each triangle into $s^2$ congruent triangles gives $ns^2$ or $2ns^2$ pieces.
 Neither formula gives 42 when $n=7$.
+
+[Two tested patches](contribution/) are ready for upstream review.
 
 This repository explores explicit examples of the known theorem. The linked
 animation motivates the question. No claim of priority is intended.

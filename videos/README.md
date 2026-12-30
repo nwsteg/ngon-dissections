@@ -1,5 +1,12 @@
 # Six per side
 
+Download any 1080 × 1080 MP4 below. Each loop lasts 9 seconds at 60 fps.
+
+| Polygon | Congruent parts | Video | Coordinates |
+| --- | ---: | --- | --- |
+| Pentagon | 30 | [MP4 · 9.6 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/5-30.mp4) | [JSON](../gallery/5-30/bars.json) |
+| Heptagon | 42 | [MP4 · 10.1 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/7-42.mp4) | [JSON](../gallery/7-42/bars.json) |
+
 Each silent square video begins with a regular polygon. The parts separate,
 turn to face the same way and line up. At 3.9 seconds the copies occupy
 a grid. At 5.8 seconds they sit exactly on top of one another. Watch one
@@ -27,6 +34,7 @@ For all the masters run
 ```sh
 python tools/film.py 3 4 5 6 7 8 9 10 11 12 --size 1440 --fps 60
 python tools/check_films.py videos/*.mp4
+python tools/encode.py videos/*.mp4
 ```
 
 The tests in [test_motion.py](../tests/test_motion.py) check every camera
