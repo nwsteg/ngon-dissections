@@ -1,0 +1,61 @@
+From 407ee1e980d4a4d5cc165cf77d472169552c59c2 Mon Sep 17 00:00:00 2001
+From: nwsteg <75855220+nwsteg@users.noreply.github.com>
+Date: Wed, 30 Dec 2026 19:48:12 +0000
+Subject: [PATCH] Run the dedicated path and wheel checks during gallery
+ verification
+
+The generic loop verifier cannot parse the four family files. Dispatch those exact paths to their existing checkers, keeping arbitrary input paths on the generic validation path.
+---
+ gallery/README.md |  2 +-
+ gallery/check.py  | 18 ++++++++++++++++--
+ 2 files changed, 17 insertions(+), 3 deletions(-)
+
+diff --git a/gallery/README.md b/gallery/README.md
+index 3e55c49..2f76ed0 100644
+--- a/gallery/README.md
++++ b/gallery/README.md
+@@ -97,7 +97,7 @@ Each list in `loops` is a closed polygon, with the closing edge implicit. The ex
+ 
+ For each row `[j,f,s,t]` in `motions`, conjugate every point if $f=1$, multiply by $s r^j$, then add the point $t$. Use that same row for every loop.
+ 
+-Run `python3 gallery/check.py` from the repository root with Python 3.10 or later. The [checker](check.py) subtracts the outer boundary from the sum of the directed boundaries of all the copies. It checks exact cancellation with integer arithmetic and repeats the test with one copy omitted. It checks the boundary identity for the supplied oriented loops. It does not test polygon simplicity or the SVG files.
++Run `python3 gallery/check.py` from the repository root with Python 3.10 or later. The path and wheel families use their own coordinate formats. The [checker](check.py) calls their dedicated scripts as part of the same run. For individual loop files it subtracts the outer boundary from the sum of the directed boundaries of all the copies. It checks exact cancellation with integer arithmetic and repeats the test with one copy omitted. It checks the boundary identity for the supplied oriented loops. It does not test polygon simplicity or the SVG files.
+ 
+ ## Sources
+ 
+diff --git a/gallery/check.py b/gallery/check.py
+index 8760c9c..2b44dc0 100644
+--- a/gallery/check.py
++++ b/gallery/check.py
+@@ -16,6 +16,7 @@ from collections import Counter, defaultdict
+ from functools import lru_cache
+ from pathlib import Path
+ import json
++import runpy
+ import sys
+ 
+ 
+@@ -114,8 +115,21 @@ def check(path):
+ 
+ 
+ if __name__ == '__main__':
+-    files = [Path(p) for p in sys.argv[1:]] or sorted(Path(__file__).resolve().parent.glob('*/*.json'))
++    root = Path(__file__).resolve().parent
++    # These files encode whole families. Each comes with its own controls.
++    # Only dispatch to fixed, checked-in scripts, never a user-supplied path.
++    families = {
++        root / '36-3/paths.json': root / '36-3/check_paths.py',
++        root / '42-21/wheel.json': root / '42-21/check_wheel.py',
++        root / '56-7/paths.json': root / '56-7/check_paths.py',
++        root / '60-5/paths.json': root / '60-5/check_paths.py',
++    }
++    files = [Path(p) for p in sys.argv[1:]] or sorted(root.glob('*/*.json'))
+     if not files:
+         raise SystemExit("No coordinate files found")
+     for filename in files:
+-        check(filename)
++        checker = families.get(filename.resolve())
++        if checker is None:
++            check(filename)
++        else:
++            runpy.run_path(str(checker), run_name='__main__')

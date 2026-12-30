@@ -1,0 +1,2 @@
+# Keep the original format-patch bytes, including binary image data.
+*.patch -text -diff
