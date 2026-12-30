@@ -48,6 +48,10 @@ Another [sufficient condition](https://github.com/dtq1997/polygon-dissection/blo
 is $42\mid4n$, equivalently $21\mid n$. These tests alone do not rule out
 other side counts.
 
+[Lean replay instructions](proof/) cover the count theorems and the
+arithmetic of the repeating digit rule. The [coordinate checks](proof/coordinates.md)
+verify the actual drawings.
+
 ## How to build the example
 
 The [geometric proof](construction.md) builds both counts using rhombus

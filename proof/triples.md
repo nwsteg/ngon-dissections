@@ -87,3 +87,7 @@ fills every other cell. The code in [odd.py](../tools/odd.py) generates
 these intervals with integer arithmetic. The default films use
 individually checked small witnesses for 5, 7, 9 and 11 sides. Larger
 odd inputs use this repeating rule.
+
+[Triples.lean](Triples.lean) checks the digit bounds, lengths and gaps
+by induction for every positive $h$. See the [verification notes](README.md)
+for commands and the scope of the formal statements.
