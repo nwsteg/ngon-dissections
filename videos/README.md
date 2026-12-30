@@ -26,6 +26,17 @@ its whole part.
 | 11-gon | 66 | [MP4 · 9.3 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/11-66.mp4) | [JSON](../gallery/11-66/bars.json) |
 | 13-gon | 78 | [MP4 · 9.3 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/13-78.mp4) | [JSON](../gallery/13-78/bars.json) |
 
+## Keep the count at 42
+
+In the 12-gon each part consists of two strips on opposite sides. The
+[gallery](../gallery/#hold-the-count-at-42) explains the pairing. The same
+heptagon belongs to both families.
+
+| Polygon | Congruent parts | Video | Coordinates |
+| --- | ---: | --- | --- |
+| Hexagon | 42 | [MP4 · 2.3 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/6-42.mp4) | [JSON](../gallery/6-42/bars.json) |
+| Heptagon | 42 | [MP4 · 10.1 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/7-42.mp4) | [JSON](../gallery/7-42/bars.json) |
+
 ## How the films work
 
 **How 42 fits** starts with the whole heptagon and isolates one red part.
