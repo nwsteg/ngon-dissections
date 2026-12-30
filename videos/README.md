@@ -38,6 +38,7 @@ heptagon belongs to both families.
 | --- | ---: | --- | --- |
 | Hexagon | 42 | [MP4 · 2.3 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/6-42.mp4) | [JSON](../gallery/6-42/bars.json) |
 | Heptagon | 42 | [MP4 · 10.1 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/7-42.mp4) | [JSON](../gallery/7-42/bars.json) |
+| 12-gon | 42 | [MP4 · 4.7 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/12-42.mp4) | [JSON](../gallery/12-42/bars.json) |
 
 ## How the films work
 
