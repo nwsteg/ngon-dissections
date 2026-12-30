@@ -1,0 +1,38 @@
+# Six per side
+
+Each silent square video begins with a regular polygon. The parts separate,
+turn to face the same way and line up. At 3.9 seconds the copies occupy
+a grid. At 5.8 seconds they sit exactly on top of one another. Watch one
+color to see which patches belong together.
+
+Each copy has a distinct color. The camera changes magnification for all
+copies together. A mirrored part turns over like a sheet of paper, seen in
+orthographic projection. The completed dissection is exact. During the
+demonstration parts can pass over one another.
+
+The renderer reads the [coordinate files](../gallery/) directly. The geometry
+checks use only the Python standard library. Rendering also needs
+[Skia for Python](https://github.com/kyamagu/skia-python), FFmpeg with
+libx264 and ffprobe.
+
+```sh
+python -m pip install skia-python==144.1
+python tools/film.py 7 --size 1440 --fps 60
+python tools/check_films.py videos/7-42.mp4
+```
+
+For a short test use `python tools/film.py 7 --size 480 --fps 24 --output build`.
+For all the masters run
+
+```sh
+python tools/film.py 3 4 5 6 7 8 9 10 11 12 --size 1440 --fps 60
+python tools/check_films.py videos/*.mp4
+```
+
+The tests in [test_motion.py](../tests/test_motion.py) check every camera
+position, including the shared scale, the stack and the return to the first
+frame. The video checker decodes the exports and checks timing, sample
+frames and average pixel difference across the loop seam.
+
+Inspired by [Cinna Davis’s heptagon animation](https://x.com/1337isnot1337/status/2138311656354529551).
+These are fresh renders of the examples in this repository.
