@@ -8,6 +8,7 @@ its whole part.
 | Start here | What to watch for | Download |
 | --- | --- | --- |
 | **Heptagon** | All 42 parts turn and stack in one place. | [MP4 · 10.1 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/7-42.mp4) |
+| **How 42 fits** | Three shifted copies, a reflection and seven positions. | [MP4 · 4.0 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/how-42-fits.mp4) |
 | **Six per side** | Compare 30, 36, 42 and 48 parts in sync. | [MP4 · 9.2 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/six-per-side.mp4) |
 
 ## Six parts per side
@@ -25,6 +26,11 @@ its whole part.
 | 13-gon | 78 | [MP4 · 9.3 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/13-78.mp4) | [JSON](../gallery/13-78/bars.json) |
 
 ## How the films work
+
+**How 42 fits** starts with the whole heptagon and isolates one red part.
+At 3.2 seconds three translates fit side by side. At 5.1 seconds the mirrored
+group fills six positions. The group turns about the center, leaving one
+copy at each seventh of a turn. See the [placement rule](../gallery/7-42/).
 
 Each silent dissection loop in the tables begins with a regular polygon. The parts separate,
 turn to face the same way and line up. At 3.9 seconds the copies occupy
