@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Congruent parts · Polygon dissections</title>
+<style>
+:root{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#1e2543;background:#f3f4f8;line-height:1.5;--pink:#cb1b49;--line:#dce0ec}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:1160px;margin:auto;padding:clamp(14px,4vw,50px)}
+header,footer,.row,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin-bottom:22px}
+header svg{width:31px;vertical-align:middle;margin-right:10px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(17px,2.5vw,21px);font-weight:650;letter-spacing:-.025em}
+header a,footer a{color:#43567d;text-underline-offset:4px;text-decoration-thickness:1px}
+header a{font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,345px);background:white;box-shadow:0 12px 45px rgba(26,41,91,.07);border:1px solid #e5e8f0;border-radius:24px;overflow:hidden}
+.plot{padding:12px;display:grid;align-items:center;justify-items:center;position:relative}
+canvas{display:block;max-width:100%;width:min(100%,72vh);aspect-ratio:1;cursor:crosshair;touch-action:manipulation}
+.panel{padding:32px 26px 26px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:20px;justify-content:center}
+h2{font-size:30px;letter-spacing:-.04em;line-height:1.23;font-weight:620}
+#subtitle{font-size:16px;color:#57617c;margin-top:5px}
+label,legend{font-size:13px;font-weight:600}
+select,button{color:inherit;font:inherit;font-weight:550;border-radius:11px;border:1px solid var(--line);background:white;padding:10px 12px;min-height:44px;font-size:14px;cursor:pointer}
+select{display:block;width:100%;margin-top:6px;appearance:auto}
+button:hover{background:#f6f7fa}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #556ad9;outline-offset:2px}
+.group{display:flex;gap:4px;padding:4px;background:#eef1f7;border-radius:13px}
+.group button{flex:1;padding:7px 9px;border:0;background:transparent;min-height:38px;font-size:14px;color:#535f7f}
+.group button[aria-pressed=true]{background:#fff;color:#182244;box-shadow:0 1px 6px #2631501f}
+.fields{display:flex;gap:12px}
+.fields label:first-child{flex:1.45}
+.fields label:last-child{flex:1}
+.row{gap:10px}
+.time{font-size:13px;color:#5d6480;white-space:nowrap;font-variant-numeric:tabular-nums}
+input[type=range]{accent-color:var(--pink);flex:1;min-width:30px;width:100%;margin:0 0 0 2px;cursor:pointer;min-height:40px}
+#play{display:flex;align-items:center;justify-content:center;min-width:46px;height:46px;padding:0;color:white;background:#1f284f;border-radius:50%;border:0}
+#play svg{width:20px;height:20px}
+#play:hover{background:#344371}
+.stages{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stages button{display:flex;align-items:center;gap:10px;text-align:left;font-size:14px}
+.stages button[aria-pressed=true],button[aria-pressed=true]#follow{border-color:#e18da4;background:#fff2f5;color:#af1139}
+button span.number{font-size:12px;font-weight:500;color:#64728b;font-variant-numeric:tabular-nums}
+#explain{font-size:14px;color:#4a5673;min-height:4.5em}
+.tools{padding-top:18px;border-top:1px solid var(--line);gap:8px}
+#follow{flex:1;text-align:left;display:flex;align-items:center;gap:8px;font-size:14px}
+.dot{height:13px;width:13px;border-radius:50%;flex-shrink:0;display:inline-block}
+.step{min-width:44px;font-size:22px;line-height:1;padding:9px;font-weight:400}
+footer{margin-top:16px;font-size:13px;color:#5c6782;align-items:flex-start}
+footer a{flex-shrink:0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{max-width:600px;padding:14px}
+ header{margin-bottom:12px}
+ h1{font-size:17px}
+ header svg{width:25px;margin-right:6px}
+ .layout{display:flex;flex-direction:column;border-radius:18px}
+ .plot{padding:4px 8px}
+ canvas{width:min(100%,50vh)}
+ .panel{border:0;border-top:1px solid var(--line);padding:16px;gap:14px}
+ .fields{order:-1}
+ h2{font-size:22px}
+ #title-block{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+ #subtitle{font-size:14px;margin:0}
+ #explain{min-height:auto}
+ footer{display:block}
+ footer a{display:inline-block;margin-top:6px}
+ .group button{min-height:42px}
+}
+@media(max-width:370px){
+ header a{font-size:12px}
+ header svg{display:none}
+ .panel{padding:12px}
+ .fields label{min-width:0}
+ .stages button{padding:8px;font-size:13px;gap:8px}
+ select{padding:8px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1 35 8 39 24 29 37 11 37 1 24 5 8Z" fill="#3655b1"/><path d="m20 1 0 19-15-12Zm0 19 19 4-10 13ZM1 24l19-4-9 17Z" fill="#ff8d54"/><path d="M20 20 35 8l4 16Zm0 0 9 17H11Z" fill="#ec3a65"/></svg>Polygon dissections</h1>
+<a href="https://github.com/nwsteg/ngon-dissections" target="_blank" rel="noopener">Source &amp; proof</a>
+</header>
+<section class="layout" aria-label="Congruent dissections">
+<div class="plot">
+<canvas id="view" width="1080" height="1080" aria-label="Regular polygon cut into congruent parts"></canvas>
+</div>
+<div class="panel">
+<div id="title-block" aria-live="polite"><h2 id="title">Heptagon</h2><p id="subtitle">42 congruent parts</p></div>
+<div class="fields">
+<label>Pattern<select id="rule"><option value="six">Six per side</option><option value="fixed">Keep 42 parts</option></select></label>
+<label>Sides<select id="sides"></select></label>
+</div>
+<div class="group" role="group" aria-label="View">
+<button id="motion" aria-pressed="true">Motion</button>
+<button id="build" aria-pressed="false">Construction</button>
+</div>
+<div class="row" id="playback">
+<button id="play" aria-label="Play" title="Play">
+<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path id="play-icon" d="M5 2L18 10 5 18Z"/></svg>
+</button>
+<input type="range" aria-label="Animation time" id="time" min="0" max="9" step=".01" value="0">
+<span class="time" id="stamp">0.0 s</span>
+</div>
+<div class="stages" id="chapters" role="group" aria-label="Stages"></div>
+<p id="explain" aria-live="polite"></p>
+<div class="tools" role="group" aria-label="Track a single part">
+<button id="follow" aria-pressed="false"><span class="dot" id="swatch"></span><span id="follow-label">Follow a part</span></button>
+<button class="step" id="prev" aria-label="Previous part">←</button>
+<button class="step" id="next" aria-label="Next part">→</button>
+</div>
+</div>
+</section>
+<footer><span>Tap any patch to highlight everything that moves with it.</span>
+<a href="https://github.com/nwsteg/ngon-dissections/tree/main/videos" target="_blank" rel="noopener">Download videos</a></footer>
+</main>
+<script type="application/json" id="scenes">__SCENES__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const scenes=JSON.parse($("scenes").textContent),canvas=$("view"),ctx=canvas.getContext("2d",{alpha:false});
+const names=["","","","Triangle","Square","Pentagon","Hexagon","Heptagon","Octagon","Nonagon","Decagon","11-gon","12-gon","13-gon","14-gon"];
+const pi=Math.PI,cos=Math.cos,sin=Math.sin;
+const ease=(t,a,b)=>{let z=Math.max(0,Math.min(1,(t-a)/(b-a)));return z*z*z*(10+z*(6*z-15))};
+const mix=(x,y,t)=>x+(y-x)*t;
+function rotated(x,y,a,m){return [m*(x*cos(a)-y*sin(a)),m*(x*sin(a)+y*cos(a))]}
+let s,path,t=0,running=false,start=0,frame=0,construction=false,step=0,selected=1,follow=false,stages=[],last=-1;
+function pose(p,t){
+  const [x,y]=p.home,[gx,gy]=p.grid,r=p.angle,b=p.flip,v=p.wave,u=s.target;
+  if(t<=.52||t>=8.48)return [x,y,r,s.scale,b];
+  if(t<2.32){
+    const a=ease(t,.52,2.2),j=.072*sin(pi*a);
+    return [mix(x,gx,a)+x*j,mix(y,gy,a)+y*j,r,mix(s.scale,s.turn,ease(t,.52,1.99)),b];
+  }
+  if(t<4.02)return [gx,gy,mix(r,u,ease(t,2.32+.19*v,3.35+.17*v)),mix(s.turn,s.grid,ease(t,3.10,3.82)),b===1?1:-cos(pi*ease(t,2.75+.18*v,3.55+.16*v))];
+  if(t<5.5){
+    const a=ease(t,4.02,5.50);
+    return [...rotated(gx,gy,.24*sin(pi*a),1-a),u,mix(s.grid,s.spot,ease(t,4.10,5.47)),1];
+  }
+  if(t<6.22)return [0,0,u,s.spot,1];
+  const angle=mix(u,r,ease(t,6.48,8.44)),a=ease(t,6.22,8.48);
+  const zoom=s.n===4?1-.22*sin(pi*Math.max(0,(t-6.97)/1.51))**2:1-({3:.026,5:.05}[s.n]||0)*sin(pi*ease(t,6.74,8.48))**2;
+  return [...rotated(x,y,angle-r,a*zoom),angle,mix(s.spot,s.scale,ease(t,6.22,8.05))*zoom,b===1?1:cos(pi*ease(t,6.22,7.34))];
+}
+function apply(p){
+  const [x,y,r,z,f]=pose(p,construction?0:t),w=canvas.width;
+  ctx.setTransform(w*z*f*cos(r),-w*z*f*sin(r),-w*z*sin(r),-w*z*cos(r),w*(.5+x),w*(.5-y));
+  return [z,f];
+}
+function groupSize(){return s.n===3?2:s.k===42&&s.n!==7?(s.n===14?3:7):6}
+function bright(p){
+  if(!construction)return !follow||p.id===selected;
+  const group=stages[step].size;
+  if(group===1)return p.id===selected;
+  return Math.floor(p.id/group)===Math.floor(selected/group);
+}
+function paint(){
+  ctx.resetTransform();
+  ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
+  const stack=!construction&&t>=5.5&&t<=6.22;
+  const active=follow||construction,top=active?selected:s.focus;
+  function draw(p){
+    const [z,f]=apply(p);
+    if(Math.abs(f)<1e-6)return;
+    const on=bright(p);
+    ctx.fillStyle=on?p.color:["#e5e7ee","#eff0f4","#dfe2ec"][p.id%3];
+    ctx.fill(path);
+    if(construction||t<.95||t>=7.95){
+      ctx.strokeStyle=on?"rgba(20,30,60,.25)":"rgba(255,255,255,.78)";
+      ctx.lineWidth=(p.id===top&&active ? .0009 : .00042)/z;
+      ctx.lineJoin="round";ctx.stroke(path);
+    }else if(on&&(s.n===5||(s.n%2&&s.n>=9))&&1.25<t&&t<5.2){
+      const width=(s.n===5 ? .00052 : .00088)*ease(t,1.25,1.99)*(1-ease(t,4.07,5.2));
+      if(width>.00003){ctx.strokeStyle=p.color+"c4";ctx.lineWidth=width/z;ctx.stroke(path)}
+    }
+  }
+  if(!stack)for(const p of s.pieces)if(p.id!==top)draw(p);
+  draw(s.pieces.find(p=>p.id===top));
+  ctx.resetTransform();
+}
+function chooseRule(n){
+  const list=$("rule").value==="fixed"?[6,7,12,14]:[3,4,5,6,7,8,9,10,11,12,13];
+  $("sides").replaceChildren(...list.map(x=>new Option(x,x)));
+  $("sides").value=list.includes(n)?n:7;
+  load();
+}
+function load(){
+  const n=Number($("sides").value),k=$("rule").value==="fixed"?42:6*n;
+  s=scenes[n+"-"+k];path=new Path2D(s.shape);selected=s.focus;
+  $("title").textContent=names[n];
+  $("subtitle").textContent=k+" congruent parts";
+  canvas.setAttribute("aria-label",names[n]+" in "+k+" congruent parts. Each part has "+s.loops+" polygonal outlines.");
+  step=0;t=0;setMode(construction);
+}
+function setMode(build){
+  pause();construction=build;step=0;follow=build;t=0;
+  $("playback").hidden=build;
+  $("build").setAttribute("aria-pressed",build);$("motion").setAttribute("aria-pressed",!build);
+  const count=groupSize(),copies=s.k/count;
+  if(build){
+    const a={name:"One part",size:1,text:s.loops===1?"The prototype is one connected polygon.":"These "+s.loops+" outlines all belong to one part. They keep their relative positions."};
+    const tr={name:count+" copies",size:count,text:"Translate the prototype in equal steps to form a group of "+count+"."};
+    const all={name:"All "+s.k,size:s.k,text:copies+" placements of the "+count+"-part group cover the "+names[s.n].toLowerCase()+"."};
+    if(s.n===3)tr.text="Reflect a half triangle about its median to form one small equilateral triangle.";
+    if(s.n%2&&s.n!==3){
+      stages=[a,{name:"3 copies",size:3,text:"Shift the middle copy by one unit in each direction."},
+          {name:"6 copies",size:6,text:"Reflect the three translated copies across a symmetry axis."},all];
+    }else stages=[a,tr,all];
+  }else stages=[
+    {name:"Together",time:0,text:"The copies cover the polygon without gaps or overlaps. Each color moves as one part."},
+    {name:"Grid",time:2.25,text:"The "+s.k+" parts keep their original orientations as they separate."},
+    {name:"Aligned",time:3.90,text:s.pieces.some(p=>p.flip===-1)?"Rotate and turn over the mirrored copies. Every shape now faces the same way.":"Rotate the copies to the same orientation. Their outlines match."},
+    {name:"Stacked",time:5.84,text:"All "+s.k+" copies coincide. The apparent size changes with the camera zoom."}];
+  $("chapters").replaceChildren(...stages.map((item,i)=>{
+    const b=document.createElement("button");
+    const num=document.createElement("span");num.className="number";num.textContent="0"+(i+1);
+    b.append(num,item.name);
+    b.onclick=()=>{pause();step=i;if(!construction)t=item.time;update()};
+    return b;
+  }));
+  last=-1;update();
+}
+function update(){
+  const active=construction?step:t<.65||t>8.3?0:t<3?1:t<4.57?2:t<6.58?3:-1;
+  if(last!==active){
+    last=active;
+    [...$("chapters").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===active));
+    $("explain").textContent=active===-1?"The copies turn back into their original positions.":stages[active].text;
+  }
+  $("time").value=t;$("stamp").textContent=t.toFixed(1)+" s";
+  $("follow").setAttribute("aria-pressed",follow||construction);
+  $("follow-label").textContent=follow||construction?"Part "+(selected+1)+" of "+s.k:"Follow a part";
+  $("swatch").style.background=s.pieces.find(p=>p.id===selected).color;
+  paint();
+}
+function pause(){
+  running=false;cancelAnimationFrame(frame);$("play").setAttribute("aria-label","Play");$("play").title="Play";
+  $("play-icon").setAttribute("d","M5 2L18 10 5 18Z");
+}
+function tick(now){
+  if(!running)return;
+  t=((now-start)/1000+9)%9;update();frame=requestAnimationFrame(tick);
+}
+function selectPart(id){
+  selected=(id+s.k)%s.k;follow=true;
+  if(construction)step=0;
+  update();
+}
+$("play").onclick=()=>{
+  if(running){pause();return}
+  running=true;start=performance.now()-1000*t;
+  $("play").setAttribute("aria-label","Pause");$("play").title="Pause";
+  $("play-icon").setAttribute("d","M4 2h4v16H4zM12 2h4v16h-4z");
+  frame=requestAnimationFrame(tick);
+};
+$("follow").onclick=()=>{if(construction)step=step===0?stages.length-1:0;else follow=!follow;update()};
+$("prev").onclick=()=>selectPart(selected-1);$("next").onclick=()=>selectPart(selected+1);
+$("motion").onclick=()=>setMode(false);$("build").onclick=()=>setMode(true);
+$("rule").onchange=()=>chooseRule(s.n);$("sides").onchange=load;
+$("time").oninput=()=>{pause();t=Number($("time").value);update()};
+canvas.onclick=e=>{
+  const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*canvas.width/r.width,y=(e.clientY-r.top)*canvas.height/r.height;
+  const top=follow||construction?selected:s.focus;
+  const order=[s.pieces.find(p=>p.id===top),...s.pieces.filter(p=>p.id!==top).reverse()];
+  for(const p of order){
+    if(Math.abs(apply(p)[1])<1e-6)continue;
+    if(ctx.isPointInPath(path,x,y)){
+      if(follow&&selected===p.id&&!construction){follow=false;update()}
+      else selectPart(p.id);
+      return;
+    }
+  }
+  if(!construction){follow=false;update()}
+};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+new ResizeObserver(()=>{
+  const w=Math.max(320,Math.min(1600,Math.round(canvas.clientWidth*(window.devicePixelRatio||1))));
+  if(canvas.width!==w){canvas.width=w;canvas.height=w;if(s)paint()}
+}).observe(canvas);
+chooseRule(7);
+</script>
+</body>
+</html>

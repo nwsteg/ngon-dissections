@@ -18,6 +18,12 @@ disjoint interiors and exact coverage.
 
 [Open the heptagon](gallery/7-42/) · [Browse 3 to 13 sides](gallery/) · [Check the coordinates](proof/coordinates.md)
 
+[Download the offline player](https://github.com/nwsteg/ngon-dissections/raw/refs/heads/main/explore.html)
+and open it in a browser. Choose **Construction** for the sequence
+$1\to3\to6\to42$, or click any patch to follow its whole part through
+the animation. **Keep 42 parts** changes the polygon while holding the
+count constant. The player contains all the geometry, so it works offline.
+
 ## Why both formulas work
 
 Qian Tang's [polygon-dissection project](https://github.com/dtq1997/polygon-dissection)
@@ -74,10 +80,12 @@ python tools/build.py --fixed
 python tools/verify.py
 python tools/figures.py
 python tools/figures.py --fixed
+python tools/illustrate.py
+python tools/explorer.py
 python -m unittest discover -s tests -v
 ```
 
-Each of the first three commands also accepts a single example. Use
+To build and check just one example, use
 `python tools/build.py 7`, `python tools/verify.py gallery/7-42/bars.json`
 and `python tools/figures.py 7` for the heptagon.
 Add `--png` to the last command for Inkscape raster exports.
