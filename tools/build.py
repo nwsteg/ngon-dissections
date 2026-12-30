@@ -51,9 +51,11 @@ def triangle():
     return Z(6), [[Z(), u, Z(-3)]], motions
 
 
-def construct(n, k=None):
+def construct(n, k=None, *, use_uniform=False):
     if type(n) is not int or n < 3:
         raise ValueError("Expected at least 3 sides")
+    if use_uniform and (n < 5 or n % 2 == 0):
+        raise ValueError("The repeating rule needs an odd side count of at least five")
     k = 6 * n if k is None else k
     if n % 2 and k != 6 * n:
         raise ValueError("The odd generator implements six parts per side")
@@ -62,7 +64,7 @@ def construct(n, k=None):
     elif n % 2 == 0:
         vertex, loops, motions = even(n, k)
     else:
-        vertex, patches, motions = odd(n)
+        vertex, patches, motions = odd(n, use_uniform=use_uniform)
         loops = merge(patches)
     return {
         "n": n,
@@ -74,8 +76,8 @@ def construct(n, k=None):
     }
 
 
-def write(n, folder, k=None):
-    data = construct(n, k)
+def write(n, folder, k=None, *, use_uniform=False):
+    data = construct(n, k, use_uniform=use_uniform)
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / "bars.json"
     path.write_text(json.dumps(data, separators=(",", ":")) + "\n")
@@ -88,14 +90,25 @@ def write(n, folder, k=None):
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("n", nargs="*", type=int, default=EXAMPLES)
-    parser.add_argument(
+    parser.add_argument("n", nargs="*", type=int)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
         "--fixed", action="store_true", help="Generate the three extra 42-part examples"
+    )
+    mode.add_argument(
+        "--uniform",
+        action="store_true",
+        help="Use the repeating rule for odd n ≥ 5 and save in build/uniform (default n=7)",
     )
     args = parser.parse_args()
     if args.fixed:
         for n in FIXED:
             write(n, directory(n, 42), 42)
+    elif args.uniform:
+        for n in args.n or (7,):
+            if n < 5 or n % 2 == 0:
+                parser.error("--uniform requires odd n ≥ 5")
+            write(n, ROOT / "build" / "uniform" / f"{n}-{6 * n}", use_uniform=True)
     else:
-        for n in args.n:
+        for n in args.n or EXAMPLES:
             write(n, directory(n))

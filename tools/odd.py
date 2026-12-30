@@ -113,13 +113,15 @@ def intervals(d):
     return [(x + p, y + p) for (x, y), p in zip(pairwise(cuts), shifts)]
 
 
-def profiles(d):
+def profiles(d, spans=None):
     """Sweep the fractional coordinate. Change boards only at endpoints."""
     from collections import defaultdict
 
     ZERO, ONE = type(d)(), type(d)(1)
     delta = defaultdict(list)
-    for x, y in intervals(d):
+    if spans is None:
+        spans = intervals(d)
+    for x, y in spans:
         for j in range(K):
             lo, hi = x + j * d, y + j * d
             i, u = frac(lo)
@@ -156,20 +158,21 @@ def parallelogram(p, u, v):
     return [p, p + u, p + u + v, p + v]
 
 
-def corner(d):
+def corner(d, rule=intervals):
     """Bar bases in x,y coordinates. Use s=x+y and a=frac(x)."""
+    spans = rule(d)
     # The short initial row, present for frac(s) >= a.
     for i in range(0, N, K):
         yield (1, 0), [(i, 0), (i + 1, 0), (i, 1)]
     # All complete cells, leaving the notched parts for the diagonal bars.
-    for a, b, _, bars in profiles(d):
+    for a, b, _, bars in profiles(d, spans):
         for i, j, dx, dy in bars:
             yield (
                 (dx, dy),
                 [(i + x, j + 1 + f - x) for x, f in [(a, 0), (b, 0), (b, 1), (a, 1)]],
             )
     # Each diagonal bar visits three notches, with wrap in the fractional part.
-    for a, b in intervals(d):
+    for a, b in spans:
         for i, j in sorted(cells(K - 1)):
             yield (
                 (d, -d),
@@ -222,7 +225,7 @@ def normalize(w, shape):
     return positive([(p + w) * turn for p in shape])
 
 
-def ring_groups(n, S):
+def ring_groups(n, S, rule=intervals):
     """Full rhombus rings, an alternating final ring, and one gap triangle."""
 
     def W(a, l):
@@ -243,19 +246,19 @@ def ring_groups(n, S):
     if d * (u - v) != S[0]:
         raise ArithmeticError("Step normalization failed")
     yield from half_box(p, u, v, N)
-    for (dx, dy), shape in corner(d):
+    for (dx, dy), shape in corner(d, rule):
         yield dx * u + dy * v, [p + (N + x) * u + y * v for x, y in shape]
 
 
-def odd(n):
+def odd(n, *, use_uniform=False):
     r = ring(n).roots
-    if n == 7:
+    if n == 7 and not use_uniform:
         A, B = -r[5], r[1]
         groups = short_groups(A, B)
         vertex = 2 * N * (A + B)
     else:
         S = [(-1) ** j * r[(j * (n + 1) // 2) % n] for j in range(2 * n)]
-        groups = ring_groups(n, S)
+        groups = ring_groups(n, S, uniform if use_uniform else intervals)
         vertex = 2 * N * sum(S[: n - 1])
     parts = [normalize(w, shape) for w, shape in groups]
     motions = [

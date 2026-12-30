@@ -1,4 +1,67 @@
-# A leg-nine triangle suffices for every odd side count
+# How the 025035 rule places the cuts
+
+[Qian Tang’s project](https://github.com/dtq1997/polygon-dissection/blob/193b9d2cac3701e69d65fcc83b49800ff2d9cc60/RegularDissection/README.md#when-the-side-count-divides-twice-the-part-count)
+proves that a regular $n$-gon admits $6n$ congruent parts and gives geometric constructions. Its
+[30-part pentagon](https://github.com/dtq1997/polygon-dissection/blob/193b9d2cac3701e69d65fcc83b49800ff2d9cc60/pentagon-30/README.md#44-component-construction)
+also demonstrates three translates, a reflection and rotations.
+
+Here we give a specific rule for the triangular gaps in a rhombus tiling.
+For every odd $n\ge5$, **the same repeating block and three possible
+endings suffice on a triangle with legs nine translation steps long**.
+The side count determines how the digits are used. We make no claim of
+priority for the rule.
+
+[![A 42-part heptagon and three notches starting at columns 1, 3 and 5](rule-example.svg)](rule-example.svg)
+
+[Download the interactive example](https://github.com/nwsteg/ngon-dissections/raw/refs/heads/main/proof/heptagon-rule.html)
+and open it in a browser. Choose **Rings** to locate the triangular gaps,
+or select a digit to see which columns it affects.
+[Exact heptagon coordinates](uniform-7-42.json)
+
+## What a digit does
+
+One color represents a whole part. To design it, we first make small
+groups of three patches separated by equal steps. The rhombi give these
+groups directly. For each gap, symmetry leaves a smaller triangle to fill.
+The [triangle argument](triangle.md) turns it into a succession of
+36-cell staircases, sometimes with an extra row of nine.
+
+Each digit gives a starting column before shifting. In a heptagon
+the step is $d = 1/(2\cos(\pi/7)) \approx 0.555$. Start at $0.05$ and read the first three
+digits of `025035025`. To reach the same fractional position,
+shift the first digit twice and the second once. Both moves cross one
+integer, so each gains a column. The third digit stays put.
+
+| Digit | Shift | Starting column |
+| --- | --- | --- |
+| 0 | $0.05+2d\approx1.160$ | $0+1=1$ |
+| 2 | $0.605+d\approx1.160$ | $2+1=3$ |
+| 5 | $0.160$ | $5+0=5$ |
+
+Each notch occupies two adjacent columns and contains three cells.
+The spacing keeps the notches disjoint. The 27 cells left over fill
+nine horizontal or vertical bars of length three. The notch cells form
+triples across fractional positions along the third direction.
+
+Reverse a triple if needed, then rotate it by a multiple of $360^\circ/7$
+to make the step point right. Collect all the middle patches into one
+part. These rotations just permute the seven positions of each triple,
+so every patch still ends up in its assigned place. See the
+[symmetry argument](../reduction.md). Shift the part left and right to get
+three copies, reflect the group to get six and rotate into seven positions
+to get 42. The same argument gives $6n$ copies for other odd side counts.
+
+This heptagon has 152 outlines per part. The
+[heptagon in the film](../gallery/7-42/) uses a separate layout with
+90 outlines per part. Run these commands from the project root to
+regenerate the repeating-rule example without changing the film.
+
+```sh
+python tools/build.py --uniform 7
+python tools/verify.py build/uniform/7-42/bars.json
+```
+
+## Why one size works
 
 For six parts per side we can use three translates, reflection and
 $n$ rotations. The [rhombus construction](../construction.md) leaves an

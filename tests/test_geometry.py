@@ -35,6 +35,19 @@ class Geometry(unittest.TestCase):
                 self.assertEqual(saved["k"], 42)
                 verify(saved)
 
+    def test_uniform_seven(self):
+        data = construct(7, use_uniform=True)
+        path = Path(__file__).resolve().parents[1] / "proof" / "uniform-7-42.json"
+        self.assertEqual(data, json.loads(path.read_text()))
+        self.assertNotEqual(data["loops"], example(7)["loops"])
+        self.assertEqual(data["k"], 42)
+        self.assertEqual(verify(data), (152, 611))
+
+    def test_uniform_domain(self):
+        for n in (3, 4, 8):
+            with self.assertRaisesRegex(ValueError, "odd side count"):
+                construct(n, use_uniform=True)
+
     def test_ring(self):
         for n in range(3, 25):
             Z = ring(n)
