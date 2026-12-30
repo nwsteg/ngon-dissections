@@ -22,6 +22,7 @@ its whole part.
 | Heptagon | 42 | [MP4 · 10.1 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/7-42.mp4) | [JSON](../gallery/7-42/bars.json) |
 | Octagon | 48 | [MP4 · 2.8 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/8-48.mp4) | [JSON](../gallery/8-48/bars.json) |
 | Nonagon | 54 | [MP4 · 9.3 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/9-54.mp4) | [JSON](../gallery/9-54/bars.json) |
+| Decagon | 60 | [MP4 · 3.8 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/10-60.mp4) | [JSON](../gallery/10-60/bars.json) |
 | 11-gon | 66 | [MP4 · 9.3 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/11-66.mp4) | [JSON](../gallery/11-66/bars.json) |
 | 13-gon | 78 | [MP4 · 9.3 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/13-78.mp4) | [JSON](../gallery/13-78/bars.json) |
 
