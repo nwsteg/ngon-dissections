@@ -25,7 +25,7 @@ its whole part.
 
 ## How the films work
 
-Each silent dissection loop in the tables begins with a regular polygon. The parts separate,
+Each silent dissection loop begins with a regular polygon. The parts separate,
 turn to face the same way and line up. At 3.9 seconds the copies occupy
 a grid. At 5.8 seconds they sit exactly on top of one another. Watch one
 color to see which patches belong together.
@@ -53,6 +53,8 @@ For all the masters run
 
 ```sh
 python tools/film.py 3 4 5 6 7 8 9 10 11 12 13 --size 1440 --fps 60
+python tools/film.py --fixed --size 1440 --fps 60
+python tools/walkthrough.py
 python tools/compare.py
 python tools/compare.py --fixed
 python tools/check_films.py videos/*.mp4
@@ -68,6 +70,10 @@ ffmpeg -i videos/hd/7-42.mp4 -vf "fps=18,scale=480:480:flags=lanczos" -an -c:v l
 
 The two comparisons use Open Sans Semibold. If your system stores the
 font elsewhere, pass its path with `--font` to `tools/compare.py`.
+The walkthrough uses both Open Sans Regular and Semibold. Pass the
+folder containing `OpenSans-Regular.ttf` and `OpenSans-Semibold.ttf` to
+`tools/walkthrough.py` with `--fonts`.
+
 For the [offline player](../explore.html), use `python tools/explorer.py`.
 It redraws the shapes in the browser and needs no external assets.
 

@@ -7,6 +7,7 @@ from cmath import exp, pi
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from assembly import Assembly
 from build import EXAMPLES, FIXED, directory
 from scene import load_scene
 
@@ -32,6 +33,42 @@ CASES = [(n, 6 * n) for n in EXAMPLES] + [(n, 42) for n in FIXED]
 
 
 class Motion(unittest.TestCase):
+    def test_assembly(self):
+        build = Assembly()
+        points = hull(z for loop in build.scene.loops for z in loop)
+
+        def matches(pose, target):
+            error = max(abs(pose.point(z) - target.point(z)) for z in points)
+            self.assertLess(error, 1.0e-12)
+
+        for j in range(3):
+            matches(build.mirror(j, 0), build.parts[2 - j].home)
+            matches(build.mirror(j, 1), build.parts[3 + j].home)
+        for i in range(7):
+            for j in range(6):
+                matches(build.rotate(j, i), build.parts[6 * i + j].home)
+        for t, count in ((2.0, 1), (3.22, 3), (5.12, 6), (8.03, 42)):
+            copies = list(build.copies(t))
+            self.assertEqual(len(copies), count)
+            self.assertEqual(
+                {i for i, _, _ in copies}, {1} if count == 1 else set(range(count))
+            )
+            for i, p, opacity in copies:
+                self.assertEqual(opacity, 1.0)
+                matches(p, build.parts[i].home)
+        self.assertEqual(list(build.copies(0)), list(build.copies(539 / 60)))
+        for i in range(540):
+            t = i / 60
+            cam = build.camera(t)
+            poses = [cam.project(p) for _, p, _ in build.copies(t)]
+            self.assertEqual(len({p.scale for p in poses}), 1)
+            extent = max(
+                max(abs(q.real), abs(q.imag))
+                for p in poses
+                for q in (p.point(z) for z in points)
+            )
+            self.assertLess(extent, 0.48, (i, extent))
+
     def test_home_pose_matches_certificate(self):
         # Compare every rendered corner against an independent evaluation
         # of its cyclotomic coordinate and the motion in the JSON file.

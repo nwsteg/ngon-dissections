@@ -6,6 +6,7 @@ from math import degrees, pi, sin
 from pathlib import Path
 
 import skia
+from build import FIXED
 from scene import ease, load_scene
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -174,13 +175,22 @@ class Film:
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("n", nargs="*", type=int, default=[7])
+    parser.add_argument("n", nargs="*", type=int)
+    parser.add_argument(
+        "--fixed",
+        action="store_true",
+        help="Make the 42-part versions for 6, 7, 12 or 14 sides",
+    )
     parser.add_argument("--size", type=int, default=1080)
     parser.add_argument("--fps", type=int, default=60)
     parser.add_argument("--output", type=Path, default=ROOT / "videos")
     args = parser.parse_args()
-    for n in args.n:
-        film = Film(load_scene(n), args.size)
-        path = args.output / f"{n}-{6 * n}.mp4"
+    sides = args.n or (FIXED if args.fixed else (7,))
+    if args.fixed and any(n not in (*FIXED, 7) for n in sides):
+        parser.error("The fixed-count gallery contains only 6, 7, 12 and 14 sides.")
+    for n in sides:
+        k = 42 if args.fixed else 6 * n
+        film = Film(load_scene(n, k), args.size)
+        path = args.output / f"{n}-{k}.mp4"
         film.export(path, args.fps)
         print(path, flush=True)
