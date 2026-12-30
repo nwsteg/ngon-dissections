@@ -10,6 +10,7 @@ its whole part.
 | **Heptagon** | All 42 parts turn and stack in one place. | [MP4 · 10.1 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/7-42.mp4) |
 | **How 42 fits** | Three shifted copies, a reflection and seven positions. | [MP4 · 4.0 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/how-42-fits.mp4) |
 | **Six per side** | Compare 30, 36, 42 and 48 parts in sync. | [MP4 · 9.2 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/six-per-side.mp4) |
+| **Keep 42 parts** | Compare 6, 7, 12 and 14 sides in sync. | [MP4 · 8.2 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/forty-two.mp4) |
 
 ## Six parts per side
 
@@ -24,6 +25,7 @@ its whole part.
 | Nonagon | 54 | [MP4 · 9.3 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/9-54.mp4) | [JSON](../gallery/9-54/bars.json) |
 | Decagon | 60 | [MP4 · 3.8 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/10-60.mp4) | [JSON](../gallery/10-60/bars.json) |
 | 11-gon | 66 | [MP4 · 9.3 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/11-66.mp4) | [JSON](../gallery/11-66/bars.json) |
+| 12-gon | 72 | [MP4 · 4.6 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/12-72.mp4) | [JSON](../gallery/12-72/bars.json) |
 | 13-gon | 78 | [MP4 · 9.3 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/13-78.mp4) | [JSON](../gallery/13-78/bars.json) |
 
 ## Keep the count at 42
