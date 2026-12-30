@@ -2,6 +2,8 @@
 
 Download any 1080 × 1080 MP4 below. Each loop lasts 9 seconds at 60 fps.
 
+[**Six per side · 30, 36, 42 and 48 parts**](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/six-per-side.mp4)
+
 | Polygon | Congruent parts | Video | Coordinates |
 | --- | ---: | --- | --- |
 | Pentagon | 30 | [MP4 · 9.6 MB](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/5-30.mp4) | [JSON](../gallery/5-30/bars.json) |
@@ -35,10 +37,17 @@ For a short test use `python tools/film.py 7 --size 480 --fps 24 --output build`
 For all the masters run
 
 ```sh
-python tools/film.py 3 4 5 6 7 8 9 10 11 12 --size 1440 --fps 60
+python tools/film.py 3 4 5 6 7 8 9 10 11 12 13 --size 1440 --fps 60
+python tools/compare.py
+python tools/compare.py --fixed
 python tools/check_films.py videos/*.mp4
 python tools/encode.py videos/*.mp4
 ```
+
+The two comparisons use Open Sans Semibold. If your system stores the
+font elsewhere, pass its path with `--font` to `tools/compare.py`.
+For the [offline player](../explore.html), use `python tools/explorer.py`.
+It redraws the shapes in the browser and needs no external assets.
 
 The tests in [test_motion.py](../tests/test_motion.py) check every camera
 position, including the shared scale, the stack and the return to the first
