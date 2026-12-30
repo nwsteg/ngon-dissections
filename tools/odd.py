@@ -37,6 +37,55 @@ SHIFTS = {
 }
 
 
+def word(length):
+    """Offsets on a return orbit of 2*length+1 points. See proof/triples.md."""
+    cycles, rem = divmod(length - 1, 3)
+    return "025035" * cycles + ("025", "02503", "0251043")[rem]
+
+
+def uniform(d):
+    """A leg-nine board works throughout 1/2 < d < 2/3.
+
+    Split [0,2d-1) by the return time of rotation by d. On each
+    tower the integer offsets are given by a six-digit repeating block
+    with one of three endings, depending only on the return time.
+    """
+    Z = type(d)
+    zero, one = Z(), Z(1)
+    step = 2 * d - 1
+    if step.real_sign() <= 0 or (2 - 3 * d).real_sign() <= 0:
+        raise ValueError("Expected a step between 1/2 and 2/3")
+    length = 1
+    while (1 - d - length * step).real_sign() > 0:
+        length += 1
+    ranges = []
+    for size in (length - 1, length):
+        if size <= 0:
+            continue
+        a, b = 1 - d - size * step, 1 - d - (size - 1) * step
+        left = zero if a.real_sign() < 0 else a
+        right = step if (b - step).real_sign() > 0 else b
+        if (right - left).real_sign() <= 0:
+            continue
+        for j, c in enumerate(word(size)):
+            shift = (j // 2) * step + (j % 2) * d
+            ranges.append((left + shift, right + shift, int(c)))
+    ranges.sort(key=cmp_to_key(lambda a, b: (a[0] - b[0]).real_sign()))
+    position = zero
+    answer = []
+    for lo, hi, c in ranges:
+        if lo != position or (hi - lo).real_sign() <= 0:
+            raise ArithmeticError("Incomplete partition of the fractional coordinate")
+        position = hi
+        if answer and answer[-1][1] == lo + c:
+            answer[-1] = (answer[-1][0], hi + c)
+        else:
+            answer.append((lo + c, hi + c))
+    if position != one:
+        raise ArithmeticError("Incomplete return intervals")
+    return answer
+
+
 def intervals(d):
     """One starting position for each fractional part."""
     Z = type(d)
@@ -48,6 +97,8 @@ def intervals(d):
         return [
             (a + i, b + i) for (a, b), i in zip(pairwise(cuts), offsets, strict=True)
         ]
+    if d.order != 7:
+        return uniform(d)
     r = Z.roots
     D1 = 1 + r[1] + r[-1]
     D2 = -1 - r[4] - r[3]
@@ -203,8 +254,6 @@ def odd(n):
         groups = short_groups(A, B)
         vertex = 2 * N * (A + B)
     else:
-        if n not in SHIFTS:
-            raise ValueError("No small board data for this polygon")
         S = [(-1) ** j * r[(j * (n + 1) // 2) % n] for j in range(2 * n)]
         groups = ring_groups(n, S)
         vertex = 2 * N * sum(S[: n - 1])

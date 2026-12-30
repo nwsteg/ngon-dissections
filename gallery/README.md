@@ -16,6 +16,7 @@ and hover over a patch to see the rest of that part in a supporting browser.
 | 10 | [60](10-60/bars.json) | 1 | [<img src="10-60/bars.svg" alt="All 60 parts" width="200">](10-60/bars.svg) | [<img src="10-60/bars-focus.svg" alt="One of 60" width="200">](10-60/bars-focus.svg) |
 | 11 | [66](11-66/bars.json) | 297 | [<img src="11-66/bars.svg" alt="All 66 parts" width="200">](11-66/bars.svg) | [<img src="11-66/bars-focus.svg" alt="One of 66" width="200">](11-66/bars-focus.svg) |
 | 12 | [72](12-72/bars.json) | 1 | [<img src="12-72/bars.svg" alt="All 72 parts" width="200">](12-72/bars.svg) | [<img src="12-72/bars-focus.svg" alt="One of 72" width="200">](12-72/bars-focus.svg) |
+| 13 | [78](13-78/bars.json) | 356 | [<img src="13-78/bars.svg" alt="All 78 parts" width="200">](13-78/bars.svg) | [<img src="13-78/bars-focus.svg" alt="One of 78" width="200">](13-78/bars-focus.svg) |
 
 The number of outlines counts simple loops in the certificate. Two loops
 can meet at a vertex. Each linked part count opens the exact data.

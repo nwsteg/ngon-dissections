@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from boards import cells, expand, missing, tile
 from build import EXAMPLES, construct, directory
 from cyclo import ring
+from odd import word
 from verify import simple, verify
 
 
@@ -41,6 +42,19 @@ class Geometry(unittest.TestCase):
                     Z.roots[j].imag_sign(),
                     0 if (2 * j) % n == 0 else 1 if 2 * j < n else -1,
                 )
+
+    def test_triple_rule(self):
+        # Joins can see only two places into the next word, always 02.
+        for h in range(1,10):
+            digits=list(map(int,word(h)+"02"))
+            self.assertEqual(len(digits),2*h+3)
+            self.assertEqual(digits[:2],[0,2])
+            self.assertLess(digits[2*h-1],5)
+            carries=[0,1]*h+[1,0]
+            for j in range(2*h+1):
+                for delta in (1,2):
+                    gap=digits[j]+sum(carries[j:j+delta])-digits[j+delta]
+                    self.assertGreaterEqual(abs(gap),2,(h,j,delta))
 
     def test_board_words(self):
         # All orders of M notches and M-1 single columns.

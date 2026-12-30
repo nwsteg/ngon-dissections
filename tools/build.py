@@ -9,7 +9,7 @@ from merge import merge
 from odd import odd
 
 ROOT = Path(__file__).resolve().parents[1]
-EXAMPLES = tuple(range(3, 13))
+EXAMPLES = tuple(range(3, 14))
 
 
 def directory(n):
@@ -43,6 +43,8 @@ def triangle():
 
 
 def construct(n):
+    if type(n) is not int or n < 3:
+        raise ValueError("Expected at least 3 sides")
     if n == 3:
         vertex, loops, motions = triangle()
     elif n % 2 == 0:

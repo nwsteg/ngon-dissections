@@ -2,6 +2,7 @@
 
 import json
 from cmath import exp, phase
+from colorsys import hsv_to_rgb, rgb_to_hsv
 from dataclasses import dataclass
 from math import cos, pi, sin
 from pathlib import Path
@@ -140,7 +141,17 @@ class Scene:
                 0.924 * ((col + 0.5) / cols - 0.5), 0.916 * (0.5 - (row + 0.5) / rows)
             )
             wave = (col / max(cols - 1, 1) + row / max(rows - 1, 1)) / 2
-            if n > 3:
+            if n not in ORDER:
+                # Successive sectors take well-separated hues.
+                h = (ix * 0.6180339887498949 + 0.956 + 0.075 * (j // 3)) % 1
+                rgb = hsv_to_rgb(
+                    h, [0.87, 0.79, 0.61][j % 3], [0.70, 0.87, 0.98][j % 3]
+                )
+                value = int.from_bytes(bytes(round(x * 255) for x in rgb), "big")
+                while f"{value:06X}" in used:
+                    value = (value + 1) % 16777216
+                color = f"{value:06X}"
+            elif n > 3:
                 color_group = (ix + (j // 3) * ((n - 1) // 2)) % n
                 ink = ORDER[n][color_group]
                 shade = [0, 1, 2, 2, 1, 0][j]
@@ -149,10 +160,8 @@ class Scene:
                     color = INKS[ORDER[n][(ix + (j // 3)) % n]][shade]
             else:
                 color = INKS[[0, 1, 2, 3, 4, 6][col]][row]
-            if j >= 3 and n > 3:
+            if j >= 3 and n > 3 and n in ORDER:
                 # A nearby hue for the other half of each sector.
-                from colorsys import hsv_to_rgb, rgb_to_hsv
-
                 h, sat, v = rgb_to_hsv(*(c / 255 for c in bytes.fromhex(color)))
                 rgb = hsv_to_rgb((h + 0.031) % 1, sat * 0.96, min(1, v * 0.98))
                 color = bytes(round(x * 255) for x in rgb).hex().upper()
@@ -210,7 +219,7 @@ class Scene:
         angle = blend(self.target, home.angle, turn)
         center = home.center * a * exp(1j * (angle - home.angle))
         # Extra room for the corners of the square during the final turn.
-        slack = {3: 0.026, 4: 0.24, 5: 0.05}.get(self.n, 0)
+        slack = {3: 0.026, 5: 0.05}.get(self.n, 0)
         zoom = 1 - slack * sin(pi * ease(t, 6.74, 8.48)) ** 2
         if self.n == 4:
             zoom = 1 - 0.22 * sin(pi * max(0, (t - 6.97) / (8.48 - 6.97))) ** 2

@@ -132,7 +132,8 @@ coordinate greater than the fractional second coordinate. This test
 commutes with unit translations, and exchange of axes selects the other
 half. In a leg-18 triangle the half region is a half $9\times9$ rhombus
 and a full leg-9 corner triangle. The [small boards](tools/odd.py)
-implement this construction.
+implement this construction. A [repeating rule](proof/triples.md) gives
+the cuts on a leg-nine board for every odd $n\ge 5$.
 
 The [heptagon](gallery/7-42/) uses the shorter two-triangle arrangement
 to keep the linework visible. The [coordinate checks](proof/coordinates.md)

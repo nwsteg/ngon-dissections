@@ -16,7 +16,7 @@ disjoint interiors and exact coverage.
 
 [**Download the heptagon video**](https://raw.githubusercontent.com/nwsteg/ngon-dissections/main/videos/hd/7-42.mp4) · [All videos](videos/)
 
-[Open the heptagon](gallery/7-42/) · [Browse 3 to 12 sides](gallery/) · [Check the coordinates](proof/coordinates.md)
+[Open the heptagon](gallery/7-42/) · [Browse 3 to 13 sides](gallery/) · [Check the coordinates](proof/coordinates.md)
 
 ## Why both formulas work
 
@@ -78,3 +78,20 @@ Each of the first three commands also accepts a single example. Use
 `python tools/build.py 7`, `python tools/verify.py gallery/7-42/bars.json`
 and `python tools/figures.py 7` for the heptagon.
 Add `--png` to the last command for Inkscape raster exports.
+
+## Generate another polygon
+
+The generator accepts any integer $n\ge3$. Even side counts use a chain of
+rhombi. For odd side counts beyond the small filmed layouts, a
+[repeating digit rule](proof/triples.md) solves the corner triangle
+without a new search. For example, generate a 13-gon in 78 parts with
+
+```sh
+python tools/build.py 13
+python tools/verify.py gallery/13-78/bars.json
+python tools/figures.py 13
+```
+
+Large odd inputs can be expensive. The number of fractional intervals
+grows quadratically with the side count, and the exact coordinates also
+become longer. See [video instructions](videos/) for animation.
