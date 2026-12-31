@@ -73,6 +73,18 @@ git -C ../polygon-dissection checkout --detach 7f0f42cca576c917f46c061e6981f21f3
 six/check-lean.sh ../polygon-dissection
 ```
 
+For the ordinary dissection results alone, replace the last command by
+
+~~~sh
+six/check-lean.sh ../polygon-dissection --periods
+~~~
+
+This runs [CheckPeriods](CheckPeriods.lean). The 27 local modules for
+the totient bound are identical to those in [the version cited in the
+atlas](https://github.com/nwsteg/ngon-dissections/tree/ee80114ecc8556485b189039de9c019ba297bdc3/six/lean).
+Five more prove the orientation restriction. There is also an example
+specializing the latter to six pieces of a heptagon at period 49.
+
 The script builds the imports, writes intermediates to a fresh temporary
 directory, treats Lean warnings as errors and prints the axioms of the
 main results with [Check](Check.lean). The expected axioms are
@@ -119,3 +131,15 @@ as the ordinary construction. [PrimeSigned](PrimeSigned.lean)
 proves **Bands.simultaneous** and **Bands.prime_periods**.
 The first assertion allows different prototypes under the same
 motions. The second quantifies over all admissible motions.
+
+## Orientation balance and the signed classification
+
+[ViewHits](ViewHits.lean) counts the matching views, including when
+the period shares factors with the number of sides. [ModViews](ModViews.lean)
+reduces the endpoint operator modulo a prime.
+[InvariantViews](InvariantViews.lean) finds a rotation-invariant null vector,
+and [CountViews](CountViews.lean) compares the two orientation counts.
+[Balance](Balance.lean) and [SignedBalance](SignedBalance.lean) apply
+the argument to ordinary and signed covers respectively. The
+[classification](Powers.lean) follows by combining this with the
+construction above.

@@ -28,6 +28,21 @@ includes the heptagon restriction for six copies. Here the rank argument
 works for arbitrary finite counts and yields the general totient bound.
 
 [Reproduce the checks](lean/README.md#reproducing-the-checks).
+For the two necessary conditions alone, use the shorter
+`--periods` option.
+
+## Which copy counts work at a prime-power period?
+
+Under a common period $p^e$, for any regular $n$-gon with $n\ge5$
+and any $3\le k<p$, [exactly half the placements](balance.md) must
+reverse orientation relative to the first. This applies to exact
+ordinary dissections and to signed covers. With six pieces and a
+period of 7 or 49, that forces a 3–3 split.
+
+For $e\ge1$ the result gives a complete [signed classification](lean/Powers.lean).
+At common period $p^e$, the regular $p$-gon admits a signed cover
+exactly for **even** $k$ in this range. The regular $2p$-gon has
+the same classification. The necessity holds for either one alone.
 
 ## What happens at the first allowed period?
 

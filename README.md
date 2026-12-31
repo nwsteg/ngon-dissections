@@ -106,8 +106,9 @@ animation motivates the question. No claim of priority is intended.
 
 [Rotation periods and packings](six/) explores a different question.
 Any exact six-piece heptagon dissection with a finite rotation period
-would need a period divisible by seven. This is a special case of a
-[general lower bound](six/orders.md).
+would need a [period divisible by seven](six/orders.md). If that
+period is a power of seven, [three placements must preserve orientation
+and three must reverse it](six/balance.md).
 
 [![One piece, six congruent copies, and a finer packing with smaller gaps](six/packing.svg)](six/stripes.md)
 

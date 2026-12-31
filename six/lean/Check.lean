@@ -3,6 +3,7 @@ import Separation
 import Sharp
 import PrimePacking
 import PrimeSigned
+import Powers
 
 /-! Check the axioms for the headline results and their main ingredients. -/
 open Ngon.Six
@@ -144,3 +145,21 @@ open Ngon.Six
 #print axioms Bands.Setup.signed
 #print axioms Bands.simultaneous
 #print axioms Bands.prime_periods
+#print axioms Views.Balance.reduce_det
+#print axioms Views.Balance.nilpotent
+#print axioms Views.Balance.invariant
+#print axioms Views.Balance.indivisible
+#print axioms Views.Balance.equal
+#print axioms Views.Balance.orientations
+#print axioms Views.Balance.even
+#print axioms Views.SignedCount.orientations
+#print axioms Views.SignedCount.even
+#print axioms Powers.construct
+#print axioms Powers.classify
+#print axioms Powers.natural
+
+open Powers
+example : Cover 11 8 11 ∧ ¬ Cover 22 7 121 := by
+  have ha := natural (p := 11) (k := 8) (by decide) (by decide) (by decide)
+  have hb := classify (p := 11) (k := 7) (e := 2) (by decide) (by decide) (by decide) (by decide)
+  exact ⟨ha.1.mpr (by decide), fun h => (by decide : ¬ Even 7) (hb.2.1.mp h)⟩
