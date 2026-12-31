@@ -95,10 +95,30 @@ side midpoints gives $n$ or $2n$ triangles. Drawing parallels to subdivide
 each triangle into $s^2$ congruent triangles gives $ns^2$ or $2ns^2$ pieces.
 Neither formula gives 42 when $n=7$.
 
-[Two tested patches](contribution/) are ready for upstream review.
+The [gallery example and verification changes](contribution/) are included
+in Qian Tang's project ([example](https://github.com/dtq1997/polygon-dissection/commit/bc5addd)
+and [checks](https://github.com/dtq1997/polygon-dissection/commit/fe1ce73)).
 
 This repository explores explicit examples of the known theorem. The linked
 animation motivates the question. No claim of priority is intended.
+
+## What if the heptagon has only six pieces?
+
+[Rotation periods and packings](six/) explores a different question.
+Any exact six-piece heptagon dissection with a finite rotation period
+would need a [period divisible by seven](six/orders.md). If that
+period is a power of seven, [three placements must preserve orientation
+and three must reverse it](six/balance.md).
+
+[![One piece, six congruent copies, and a finer packing with smaller gaps](six/packing.svg)](six/stripes.md)
+
+In the family shown here, the smallest achievable gap fraction as an
+infimum scales like $1/M$ for $M$ convex patches per piece. We also
+[give a construction](six/many.md) that beats any target below 100%
+for every even number of copies from four up to one less than a prime
+side count. The [same motions](six/all-even.md) give exact signed counts on both
+the prime-sided and doubled polygons if negative weights are allowed.
+The unrestricted ordinary six-piece heptagon question remains open.
 
 ## Reproduce the examples
 
