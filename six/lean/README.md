@@ -140,6 +140,12 @@ reduces the endpoint operator modulo a prime.
 [InvariantViews](InvariantViews.lean) finds a rotation-invariant null vector,
 and [CountViews](CountViews.lean) compares the two orientation counts.
 [Balance](Balance.lean) and [SignedBalance](SignedBalance.lean) apply
-the argument to ordinary and signed covers respectively. The
-[classification](Powers.lean) follows by combining this with the
-construction above.
+the argument to ordinary and signed covers respectively.
+For the general congruence see `orientations_mod`. Its consequences
+include `orientations_even` for even counts below twice the prime,
+`dyadic_even` for a power-of-two grid, and `direct_dvd` when
+all relative placements preserve orientation.
+[CheckPeriods](CheckPeriods.lean) tests six and twelve pieces at
+period 49 and rules out 2,027 pieces on a dyadic grid for an octagon.
+The [classification](Powers.lean) for fewer pieces than the prime
+follows by combining the congruence with the construction above.

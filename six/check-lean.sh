@@ -86,7 +86,12 @@ lake env bash -euo pipefail -c '
     lean -DwarningAsError=true -o "$obj_path/$mod.olean" "$mod.lean" | tee "$obj_path/$mod.log"
   done
   log="$obj_path/$audit.log"
-  test -s "$log"
+  expected=$(grep -c "^#print axioms " "$audit.lean")
+  checked=$(grep -c "depends on axioms:" "$log" || true)
+  if [ "$checked" -ne "$expected" ]; then
+    echo "Expected $expected axiom reports in $audit.lean, got $checked" >&2
+    exit 1
+  fi
   if grep -E "sorryAx|depends on axioms" "$log" | grep -vF "depends on axioms: [propext, Classical.choice, Quot.sound]"; then
     echo "Unexpected axioms in $audit.lean" >&2
     exit 1

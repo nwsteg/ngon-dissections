@@ -33,11 +33,16 @@ For the two necessary conditions alone, use the shorter
 
 ## Which copy counts work at a prime-power period?
 
-Under a common period $p^e$, for any regular $n$-gon with $n\ge5$
-and any $3\le k<p$, [exactly half the placements](balance.md) must
-reverse orientation relative to the first. This applies to exact
-ordinary dissections and to signed covers. With six pieces and a
-period of 7 or 49, that forces a 3–3 split.
+For any regular $n$-gon with $n\ge5$, take $k\ge3$ congruent
+placements with a common period $p^e$ for some prime $p$. If $p$
+does not divide $k$, the [two orientation counts agree modulo $p$](balance.md).
+This applies to exact ordinary dissections and to signed covers.
+
+* Every power-of-two angular grid rules out **all odd counts** in this range.
+* If all placements have the same orientation, then $p$ divides $k$.
+* The split is exactly equal for $k<p$ and also for every even $k<2p$.
+  At period 49 this forces a 3–3 split with six pieces and a 6–6
+  split with twelve.
 
 For $e\ge1$ the result gives a complete [signed classification](lean/Powers.lean).
 At common period $p^e$, the regular $p$-gon admits a signed cover

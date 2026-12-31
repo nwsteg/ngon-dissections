@@ -150,8 +150,13 @@ open Ngon.Six
 #print axioms Views.Balance.invariant
 #print axioms Views.Balance.indivisible
 #print axioms Views.Balance.equal
+#print axioms Views.Balance.orientations_mod
 #print axioms Views.Balance.orientations
+#print axioms Views.Balance.orientations_even
+#print axioms Views.Balance.dyadic_even
+#print axioms Views.Balance.direct_dvd
 #print axioms Views.Balance.even
+#print axioms Views.SignedCount.orientations_mod
 #print axioms Views.SignedCount.orientations
 #print axioms Views.SignedCount.even
 #print axioms Powers.construct

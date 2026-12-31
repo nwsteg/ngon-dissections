@@ -14,16 +14,21 @@ open scoped Classical
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] {p n q e : ℕ}
 variable {g : ι → Iso} {f : ℂ → ℤ}
 
-theorem SignedCount.orientations (h : SignedCount n g f)
-    (hn : 5 ≤ n) (hp : p.Prime) (hk : 3 ≤ Fintype.card ι) (hl : Fintype.card ι < p)
-    (hf : Common g (p^e)) : Split (toPlane g) := by
+theorem SignedCount.orientations_mod (h : SignedCount n g f)
+    (hn : 5 ≤ n) (hp : p.Prime) (hk : 3 ≤ Fintype.card ι) (hl : ¬p ∣ Fintype.card ι)
+    (hf : Common g (p^e)) : Residue (toPlane g) p := by
   have hq : 0 < p^e := pow_pos hp.pos _
   let : NeZero (p^e) := ⟨hq.ne'⟩
   let : Fintype (Spin (p^e)) := Fintype.ofFinite _
   intro u
   obtain ⟨v,hv,ht⟩ := h.regions (by omega) u
   obtain ⟨c,A,hc,ha,_,he⟩ := representation hf.period n hq u
-  exact half hc he (Balance.force hq rfl hp hn ha hk hl (ht.rows hn hc he (thick hn) hv))
+  exact twice hc he (Balance.force_mod hq rfl hp hn ha hk hl (ht.rows hn hc he (thick hn) hv))
+
+theorem SignedCount.orientations (h : SignedCount n g f)
+    (hn : 5 ≤ n) (hp : p.Prime) (hk : 3 ≤ Fintype.card ι) (hl : Fintype.card ι < p)
+    (hf : Common g (p^e)) : Split (toPlane g) :=
+  (h.orientations_mod hn hp hk (Nat.not_dvd_of_pos_of_lt (by omega) hl) hf).small hl
 
 theorem SignedCount.even (h : SignedCount n g f)
     (hn : 5 ≤ n) (hp : p.Prime) (hk : 3 ≤ Fintype.card ι) (hl : Fintype.card ι < p)
