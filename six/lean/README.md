@@ -77,3 +77,16 @@ The script builds the imports, writes intermediates to a fresh temporary
 directory, treats Lean warnings as errors and prints the axioms of the
 main results with [Check](Check.lean). The expected axioms are
 `propext`, `Classical.choice` and `Quot.sound`.
+
+## Signed covers and the heptagon
+
+[WeightedLower](WeightedLower.lean) extends the necessary condition
+to signed patterns. [Optimal](Optimal.lean) proves the six-copy
+criterion for every positive common period, using the construction
+in [CentredFill](CentredFill.lean). [SignedOrders](SignedOrders.lean)
+handles a prescribed least period in a sufficient range.
+
+[Separation](Separation.lean) proves the two signed existence
+statements and the impossibility with nonnegative weights in one
+theorem quantified over the same six motions. The chain of three
+points is analysed in [CountChain](CountChain.lean).

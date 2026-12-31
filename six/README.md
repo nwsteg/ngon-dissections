@@ -28,3 +28,20 @@ includes the heptagon restriction for six copies. Here the rank argument
 works for arbitrary finite counts and yields the general totient bound.
 
 [Reproduce the checks](lean/README.md#reproducing-the-checks).
+
+## A sharp test when cancellation is allowed
+
+Let a pattern assign **integer weights** to polygonal regions. Each
+nonzero point must stay inside the polygon in every copy. Require the
+weights to sum to one inside, off a finite collection of lines.
+
+For six copies and a prime $p\ge7$, **$p\mid q$ is necessary and
+sufficient** for a signed cover with common period $q>0$. The
+[construction](natural.md) attains least period $p$. The same motions
+also work for the regular $2p$-gon with a different pattern. We also
+[give a sufficient range](signed-orders.md) for prescribing the
+least period itself.
+
+For the heptagon, [one set of six motions](lean/Separation.lean) forces
+a negative weight in every exact cover, even if real weights are allowed.
+This leaves the ordinary six-piece problem open for other motions.

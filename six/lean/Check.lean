@@ -1,4 +1,5 @@
 import Obstruction
+import Separation
 
 /-! Check the axioms for the headline results and their main ingredients. -/
 open Ngon.Six
@@ -32,3 +33,52 @@ open Ngon.Six
 #print axioms Views.heptagon
 #print axioms Views.tetradecagon
 #print axioms Views.six_seven
+#print axioms Transport.regular
+#print axioms Transport.enter
+#print axioms Transport.grid_route
+#print axioms Transport.all_paths
+#print axioms Transport.sixth
+#print axioms Transport.transfer
+#print axioms Transport.three_copies
+#print axioms Transport.legal_triangle
+#print axioms Transport.legal_sector
+#print axioms Transport.half_cover
+#print axioms Transport.Legal.prototype
+#print axioms Transport.signed_six
+#print axioms Transport.signed_family
+#print axioms Transport.signed_pair
+#print axioms Transport.explicit_family
+#print axioms Transport.explicit_pair
+#print axioms Transport.seven_fourteen
+#print axioms Views.SignedCount.lower_bound
+#print axioms Views.SignedCount.prime
+#print axioms Views.least_period
+#print axioms Views.signed_orders
+#print axioms Views.simultaneous_orders
+#print axioms Views.seven_exact
+#print axioms Views.seven_fourteen_exact
+#print axioms Transport.Tight.tiny_sixth
+#print axioms Transport.Tight.core_paths
+#print axioms Transport.Tight.Generated.patch
+#print axioms Transport.Tight.inward_pair
+#print axioms Transport.Tight.Data.shrink
+#print axioms Transport.Tight.Data.transport
+#print axioms Transport.Tight.Data.copies
+#print axioms Transport.Tight.Data.six
+#print axioms Views.natural_order
+#print axioms Views.natural_pair
+#print axioms Views.prime_pair
+#print axioms Views.prime_periods
+#print axioms Views.pair_periods
+#print axioms Views.seven
+#print axioms Views.seven_both
+#print axioms Views.seven_periods
+#print axioms Views.both_periods
+#print axioms Seven.Band.inside
+#print axioms Seven.shallow.block
+#print axioms Seven.Band.identity
+#print axioms Seven.packing_bound
+#print axioms Seven.correction
+#print axioms Seven.impossible
+#print axioms Seven.signed_negative
+#print axioms Seven.separation
