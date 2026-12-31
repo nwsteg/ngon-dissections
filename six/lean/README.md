@@ -1,0 +1,79 @@
+# Checking the Lean proofs
+
+## The exact lower bound
+
+[Obstruction](Obstruction.lean) proves `Ngon.Six.Views.lower_bound` from
+`RegularDissection.Dissects` for $n\ge5$ and at least three copies.
+[Normalize](Normalize.lean) defines `Period f q`. For every ordered
+pair of placements, if the second is a translation plus $a$ times
+the first in complex coordinates, then $a^q=1$. The coprime-period bound requires $q>0$ relatively prime to the number of sides. The theorem
+gives both lower bounds, with and without an odd factor. The special
+cases include `heptagon`, `tetradecagon` and `six_seven`.
+
+| Step | Formal proof |
+|---|---|
+| Choose one image as prototype. Write the relative motions as rotations and translations with an optional final reflection. | [Normalize](Normalize.lean), [RootDeck](RootDeck.lean) |
+| Add the boundary counts and express them in each orientation. | [Tiling](Tiling.lean), [Place](Place.lean) |
+| Clear each chord factor separately. Prove the integer matrix is singular and construct a left null vector. | [Chords](Chords.lean), [ViewMatrix](ViewMatrix.lean) |
+| Rotate and reflect the equations. Give the resulting opposite row weights to the common-kernel rank lemma. | [DihedralViews](DihedralViews.lean), [ReadMass](ReadMass.lean), [ForceRank](ForceRank.lean) |
+| Project away translations and test one remaining endpoint at a time. | [Remainder](Remainder.lean) |
+| Compare dimension with the field degree of a primitive root. | [OddCycle](OddCycle.lean), [CoprimeFields](CoprimeFields.lean) |
+
+This uses the endpoint and coordinate results from the upstream
+`RegThree` library, in particular `tip_frame`, `cancels_skew`,
+`minor_factor` and `Polygonal.transfer`. For a prime number of sides, see the corollary **prime_period**.
+
+## The common-kernel rank lemma
+
+[RankSpace](RankSpace.lean) proves `Ngon.Six.Kernel.rank_bound` for
+an arbitrary finite number of terms. For six the conclusion is a
+translation span of dimension at most five. The hypotheses are a
+finite group of rotations in a countable conjugation-stable subfield
+of the complex numbers, signs in $\{1,-1\}$, one zero translation,
+and a common nonzero array of masses annihilating both signed
+operators. [Kernel](Kernel.lean) defines `Rot` and `Kills`.
+The latter tests each column against every complex-valued function
+of position. After clearing denominators, take the union of the
+finite supports of the rows and fill missing entries with zeros.
+This gives exactly the finite array used here. One can recover each
+coefficient of a column by testing with a point indicator.
+
+[Diagonal](Diagonal.lean) proves the simultaneous quadratic and cubic
+claim of the [rank argument](../rank.md) over any field of
+characteristic zero. If all diagonal coefficients are nonzero, a
+linear subspace on which the quadratic vanishes has at most half
+the dimension. In case of equality, vanishing of the cubic with
+the same coefficients makes the space closed under coordinatewise
+multiplication. Every coordinate then has a unique distinct mate
+equal on the whole subspace. Their coefficients are opposite and
+the indicator of the pair belongs to the subspace.
+
+[Along](Along.lean), [Cubic](Cubic.lean), [MomentCut](MomentCut.lean)
+and [PairData](PairData.lean) extract pairing constraints from
+polynomial identities on lines. [FiniteMass](FiniteMass.lean),
+[Kernel](Kernel.lean), [Probe](Probe.lean) and [Extract](Extract.lean)
+give these identities via the first nonvanishing moment.
+[FreePairs](FreePairs.lean) makes a single opposite pair available
+for a second test. [Weighted](Weighted.lean), [Amplify](Amplify.lean)
+and [Largest](Largest.lean) use an exponential weight to rule out
+the resulting equation at a row of maximal absolute value.
+[RankSpace](RankSpace.lean) supplies the two independent coordinates
+from a change of origin and concludes the proof.
+
+## Reproducing the checks
+
+With Lean and Lake installed, use the revision of
+[Qian Tang's project](https://github.com/dtq1997/polygon-dissection/tree/7f0f42cca576c917f46c061e6981f21f323a70de)
+pinned below. From this repository's root run
+
+```sh
+git clone https://github.com/dtq1997/polygon-dissection.git ../polygon-dissection
+git -C ../polygon-dissection checkout --detach 7f0f42cca576c917f46c061e6981f21f323a70de
+(cd ../polygon-dissection && lake exe cache get)
+six/check-lean.sh ../polygon-dissection
+```
+
+The script builds the imports, writes intermediates to a fresh temporary
+directory, treats Lean warnings as errors and prints the axioms of the
+main results with [Check](Check.lean). The expected axioms are
+`propext`, `Classical.choice` and `Quot.sound`.

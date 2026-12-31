@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Run from any directory with Tang's polygon-dissection checkout as argument.
+set -euo pipefail
+if [ "$#" -ne 1 ]; then
+  echo "Usage: $0 /path/to/polygon-dissection" >&2
+  exit 2
+fi
+here=$(cd "$(dirname "$0")/lean" && pwd)
+cd "$1"
+if [ "$(git rev-parse HEAD)" != 7f0f42cca576c917f46c061e6981f21f323a70de ]; then
+  echo "Warning: the dependency revision differs from the one tested." >&2
+fi
+lake build Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra \
+    Mathlib.RingTheory.Polynomial.Cyclotomic.Roots Mathlib.RingTheory.RootsOfUnity.Complex \
+    RegThree.Endpoint Mathlib.LinearAlgebra.Determinant Mathlib.LinearAlgebra.Dual.Basis \
+    Mathlib.Analysis.Complex.Basic Mathlib.Algebra.Polynomial.Roots \
+    Mathlib.LinearAlgebra.BilinearForm.Orthogonal Mathlib.Tactic.Ring \
+    Mathlib.Tactic.LinearCombination Mathlib.LinearAlgebra.BilinearForm.Properties \
+    Mathlib.Tactic.FieldSimp Mathlib.Tactic.Linarith RegThree.Exterior RegThree.Transfer \
+    RegularDissection.Basic RegThree.Mass Mathlib.Analysis.SpecialFunctions.Exp \
+    Mathlib.Analysis.Real.Cardinality
+obj=$(mktemp -d)
+trap 'rm -rf "$obj"' EXIT
+lake env bash -euo pipefail -c '
+  export LEAN_PATH="$2:$LEAN_PATH"
+  cd "$1"
+  lean --version
+  for mod in CoprimeFields ViewMatrix Along Diagonal Cubic MomentCut PairData FiniteMass Kernel \
+    DihedralViews RootDeck Tiling Place Normalize ReadMass Probe Extract FreePairs Weighted \
+    Amplify Largest RankSpace ForceRank Remainder OddCycle Chords Obstruction Check; do
+    echo "Checking $mod"
+    lean -DwarningAsError=true -o "$2/$mod.olean" "$mod.lean" | tee "$2/$mod.log"
+  done
+  if grep -q sorryAx "$2/Check.log"; then
+    exit 1
+  fi
+' run "$here" "$obj"
