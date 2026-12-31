@@ -2,6 +2,7 @@ import Obstruction
 import Separation
 import Sharp
 import PrimePacking
+import PrimeSigned
 
 /-! Check the axioms for the headline results and their main ingredients. -/
 open Ngon.Six
@@ -131,3 +132,15 @@ open Ngon.Six
 #print axioms Many.together
 #print axioms Many.prime_copies
 #print axioms Many.prime_positive
+#print axioms Bands.jump
+#print axioms Bands.Setup.core
+#print axioms Bands.Setup.drop
+#print axioms Bands.Setup.row
+#print axioms Bands.Setup.transport
+#print axioms Bands.Setup.copies
+#print axioms Bands.Setup.triangle
+#print axioms Bands.Setup.half
+#print axioms Bands.Built.prototype
+#print axioms Bands.Setup.signed
+#print axioms Bands.simultaneous
+#print axioms Bands.prime_periods

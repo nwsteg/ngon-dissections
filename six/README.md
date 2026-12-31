@@ -29,7 +29,23 @@ works for arbitrary finite counts and yields the general totient bound.
 
 [Reproduce the checks](lean/README.md#reproducing-the-checks).
 
-## A sharp test when cancellation is allowed
+## What happens at the first allowed period?
+
+[**One set of motions, two polygons, two kinds of cover**](all-even.md)
+gives the general answer for even $4\le k<p$. Take a prime $p$ and
+a target fraction below one. One choice of $k$ motions of least
+period $p$ works in all four cases below.
+
+| Target | Ordinary packing | Signed cover |
+|---|---|---|
+| Regular $p$-gon | Beats the target fraction | Exact count |
+| Regular $2p$-gon | Beats the target fraction | Exact count |
+
+Each case uses its own prototype. In particular, for this entire
+range of even counts, $p\mid q$ is necessary and sufficient for a
+signed cover of the regular $p$-gon at common period $q>0$.
+
+## Why cancellation matters
 
 Let a pattern assign **integer weights** to polygonal regions. Each
 nonzero point must stay inside the polygon in every copy. Require the

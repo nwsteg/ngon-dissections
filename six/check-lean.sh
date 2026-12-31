@@ -46,7 +46,9 @@ lake env bash -euo pipefail -c '
     Patches Scales Approach CentredCount Sweep MotionCost Drift BadOrbit Sharp FiniteMean \
     WaveSum ConstWave WaveBound PhaseApprox FreePowers StripeLabels StripeTiming \
     StripeSelection Buckets Wheel PacketMap TileGroup SectorChoice ChooseOffset PacketProof \
-    Host ShrinkHost ManyPack ManyPeriod ManyApprox PrimePacking Check; do
+    Host ShrinkHost ManyPack ManyPeriod ManyApprox PrimePacking GridSlice Blocks BandDisk \
+    BandSlope BandDrop BandRows BandTransport GridBuilt GridSector BandPrototype BandFill \
+    PrimeSigned Check; do
     echo "Checking $mod"
     lean -DwarningAsError=true -o "$2/$mod.olean" "$mod.lean" | tee "$2/$mod.log"
   done

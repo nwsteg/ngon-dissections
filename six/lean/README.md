@@ -107,3 +107,15 @@ using finite trigonometric sums. [ManyPack](ManyPack.lean) turns a choice
 of phases into disjoint placements. [ManyApprox](ManyApprox.lean) gives
 the quantitative coverage for a symmetric convex host, and
 [PrimePacking](PrimePacking.lean) specializes to pairs of regular polygons.
+
+## Signed counts for every even count below a prime
+
+[Blocks](Blocks.lean) compares rows of arbitrary length.
+[BandTransport](BandTransport.lean) moves two patches inward in
+parallel. [GridBuilt](GridBuilt.lean) counts the cells of the
+triangular grid, and [GridSector](GridSector.lean) applies it in
+every sector. [BandFill](BandFill.lean) uses the same placements
+as the ordinary construction. [PrimeSigned](PrimeSigned.lean)
+proves **Bands.simultaneous** and **Bands.prime_periods**.
+The first assertion allows different prototypes under the same
+motions. The second quantifies over all admissible motions.

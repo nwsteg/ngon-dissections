@@ -115,7 +115,8 @@ In the family shown here, the smallest achievable gap fraction as an
 infimum scales like $1/M$ for $M$ convex patches per piece. We also
 [give a construction](six/many.md) that beats any target below 100%
 for every even number of copies from four up to one less than a prime
-side count. A [signed cover](six/natural.md) permits negative weights.
+side count. The [same motions](six/all-even.md) give exact signed counts on both
+the prime-sided and doubled polygons if negative weights are allowed.
 The unrestricted ordinary six-piece heptagon question remains open.
 
 ## Reproduce the examples
