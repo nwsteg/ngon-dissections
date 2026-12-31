@@ -1,6 +1,7 @@
 import Obstruction
 import Separation
 import Sharp
+import PrimePacking
 
 /-! Check the axioms for the headline results and their main ingredients. -/
 open Ngon.Six
@@ -108,3 +109,25 @@ open Ngon.Six
 #print axioms Seven.Ordinary.lower
 #print axioms Seven.inverse_upper
 #print axioms Seven.sharp
+#print axioms Frequencies.mean_le
+#print axioms Frequencies.has_peak
+#print axioms Frequencies.phase_fit
+#print axioms Frequencies.approximate
+#print axioms Frequencies.free_powers
+#print axioms Frequencies.tune
+#print axioms Many.arrival
+#print axioms Many.Tuned.shifted
+#print axioms Many.Tuned.distinct
+#print axioms Many.Patch.offset
+#print axioms Many.normalized
+#print axioms Many.nearby
+#print axioms Many.Layout.inject
+#print axioms Many.Layout.separate
+#print axioms Many.Host.bound
+#print axioms Many.Host.space
+#print axioms Many.Layout.pack
+#print axioms Many.period
+#print axioms Many.Host.near
+#print axioms Many.together
+#print axioms Many.prime_copies
+#print axioms Many.prime_positive

@@ -68,3 +68,16 @@ can be beaten.
 Run `python six/test_stripes.py` to check the included certificate
 and test rejection of missing patches. Regenerate the illustration
 with `python six/draw.py`. Both use Python 3.10+ and its standard library.
+
+## Beyond six pieces
+
+For any prime $p$ and any **even $k$ with $4\le k<p$**, one can approach
+full coverage on both the regular $p$-gon and the regular $2p$-gon
+using a common list of $k$ motions of least period $p$. More
+precisely, choose a target fraction below one first. Then choose
+the motions and a separate prototype for each polygon. The angles
+stay fixed as the target changes. No rate in the patch count is
+asserted in this generality.
+
+Read the [construction](many.md) and the
+[Lean statement](lean/PrimePacking.lean).

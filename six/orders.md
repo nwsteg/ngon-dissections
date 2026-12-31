@@ -25,7 +25,7 @@ parts, even if a shape has symmetries of its own. A finite rotation group
 has a common period, given by its order. If there is no finite period,
 this theorem makes no restriction on the angles.
 
-| Sides | Consequence for six parts |
+| Sides | Consequence for six parts unless otherwise indicated |
 |---|---|
 | 5 | For three or four parts every common period must be divisible by five. |
 | 7 | Every common period must be divisible by seven. |

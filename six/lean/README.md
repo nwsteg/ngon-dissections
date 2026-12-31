@@ -99,3 +99,11 @@ six copies of one prototype. [Approach](Approach.lean) makes the deficit
 arbitrarily small. [BadOrbit](BadOrbit.lean) uses a divisibility mismatch
 when the centre moves back to zero. [Sharp](Sharp.lean) combines the
 lower and upper bounds for a budget of convex patches.
+
+## Many copies
+
+[PhaseApprox](PhaseApprox.lean) gives simultaneous phase approximation
+using finite trigonometric sums. [ManyPack](ManyPack.lean) turns a choice
+of phases into disjoint placements. [ManyApprox](ManyApprox.lean) gives
+the quantitative coverage for a symmetric convex host, and
+[PrimePacking](PrimePacking.lean) specializes to pairs of regular polygons.
