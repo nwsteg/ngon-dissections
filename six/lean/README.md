@@ -90,3 +90,12 @@ handles a prescribed least period in a sufficient range.
 statements and the impossibility with nonnegative weights in one
 theorem quantified over the same six motions. The chain of three
 points is analysed in [CountChain](CountChain.lean).
+
+## Quantitative bounds
+
+[PackGap](PackGap.lean) measures the obstruction at a fixed positive
+height. [Grouping](Grouping.lean) groups 42 images of a stripe set into
+six copies of one prototype. [Approach](Approach.lean) makes the deficit
+arbitrarily small. [BadOrbit](BadOrbit.lean) uses a divisibility mismatch
+when the centre moves back to zero. [Sharp](Sharp.lean) combines the
+lower and upper bounds for a budget of convex patches.

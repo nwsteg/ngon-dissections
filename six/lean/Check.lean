@@ -1,5 +1,6 @@
 import Obstruction
 import Separation
+import Sharp
 
 /-! Check the axioms for the headline results and their main ingredients. -/
 open Ngon.Six
@@ -82,3 +83,28 @@ open Ngon.Six
 #print axioms Seven.impossible
 #print axioms Seven.signed_negative
 #print axioms Seven.separation
+#print axioms Seven.gap
+#print axioms Seven.Pack.fixed_bound
+#print axioms Seven.tile_disjoint
+#print axioms Seven.wedge_size
+#print axioms Seven.stripe_distinct
+#print axioms Seven.Room.packs
+#print axioms Seven.route_unique
+#print axioms Seven.part_at
+#print axioms Seven.Room.good
+#print axioms Seven.trim_region
+#print axioms Seven.Pack.ordinary
+#print axioms Seven.Ordinary.fixed_bound
+#print axioms Seven.Room.count
+#print axioms Seven.height_shift
+#print axioms Seven.ordinary_rate
+#print axioms Seven.sequence
+#print axioms Seven.arbitrarily_close
+#print axioms Seven.sweep_separate
+#print axioms Seven.convex_cost
+#print axioms Seven.Patches.cost
+#print axioms Seven.cannot_centre
+#print axioms Seven.Ordinary.budget
+#print axioms Seven.Ordinary.lower
+#print axioms Seven.inverse_upper
+#print axioms Seven.sharp

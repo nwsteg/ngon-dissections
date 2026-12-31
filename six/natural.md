@@ -9,7 +9,7 @@ is proved in Lean.
 
 The turn is a full seventh of a circle. It attains the lower bound
 on rotation period for the heptagon. This note gives the general
-prime-sided result and its constructive proof. The edge argument
+prime-sided result and its constructive proof. The [edge argument](edge.md)
 explains why cancellation is essential for these particular motions.
 Other arrangements remain possible candidates for an ordinary dissection.
 

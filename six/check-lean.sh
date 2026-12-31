@@ -20,7 +20,12 @@ lake build Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra \
     RegularDissection.Basic RegThree.Mass Mathlib.Analysis.SpecialFunctions.Exp \
     Mathlib.Analysis.Real.Cardinality Mathlib.Analysis.Convex.Topology \
     Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds Mathlib.Analysis.Real.Pi.Bounds \
-    OddFour.Rules RegularDissection.WedgeOrbit RegularDissection.WedgeDepth
+    OddFour.Rules RegularDissection.WedgeOrbit RegularDissection.WedgeDepth \
+    Mathlib.Analysis.Convex.Measure Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace \
+    Mathlib.MeasureTheory.Measure.Lebesgue.Complex \
+    Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar \
+    Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls Mathlib.MeasureTheory.Measure.Real \
+    Mathlib.Analysis.Normed.Affine.MazurUlam
 obj=$(mktemp -d)
 trap 'rm -rf "$obj"' EXIT
 lake env bash -euo pipefail -c '
@@ -36,7 +41,9 @@ lake env bash -euo pipefail -c '
     ResidualCuts WeightedViews WeightedLower SixMotions SignedOrders SmallCentre OrbitRoom \
     MiddlePaths Generated RadialDrop QuadrantTurn InwardBlocks SignCuts Descent CentredFill \
     Optimal SevenRoots SeventhTurn OutsideChain InnerChain CountChain SevenFamily \
-    NegativeMass Separation Check; do
+    NegativeMass Separation AreaBasics StripArea Pack PackGap BoundaryArea HalfWedge \
+    WedgeRoom StripeCuts Advance StripeShift FortyTwo Grouping GroupedPack Trim Ordinary \
+    Patches Scales Approach CentredCount Sweep MotionCost Drift BadOrbit Sharp Check; do
     echo "Checking $mod"
     lean -DwarningAsError=true -o "$2/$mod.olean" "$mod.lean" | tee "$2/$mod.log"
   done

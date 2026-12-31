@@ -45,3 +45,26 @@ least period itself.
 For the heptagon, [one set of six motions](lean/Separation.lean) forces
 a negative weight in every exact cover, even if real weights are allowed.
 This leaves the ordinary six-piece problem open for other motions.
+
+## How much uncovered area must remain?
+
+![One striped prototype and two progressively tighter six-copy packings. White regions are gaps.](packing.svg)
+
+For that same heptagon family, we obtain matching upper and lower
+bounds. Allow at most $M$ closed convex patches **per piece** and
+vary the height of the rotation centre over $0<b\le 1/1000$. The
+infimum of the fraction left uncovered is **of order $1/M$**. Exact
+coverage is impossible in this family, yet every target below 100%
+can be beaten.
+
+* The [three-point identity](edge.md) forces a lower bound on missing area
+  proportional to the height of the centre.
+* The [stripe construction and matching lower bound](stripes.md) relate
+  that height to the required number of patches.
+* The [computable examples](stripe-examples.md) use a tighter geometric
+  margin. One gives 99.0886756% coverage rounded down, with 1,883 patches
+  per piece. The examples use exact coordinates. The drawing is rounded.
+
+Run `python six/test_stripes.py` to check the included certificate
+and test rejection of missing patches. Regenerate the illustration
+with `python six/draw.py`. Both use Python 3.10+ and its standard library.
